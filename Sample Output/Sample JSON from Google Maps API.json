@@ -1,0 +1,789 @@
+{
+  "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw",
+  "id": "ChIJj61dQgK6j4AR4GeTYWZsKWw",
+  "types": [
+    "corporate_office",
+    "point_of_interest",
+    "service",
+    "establishment"
+  ],
+  "nationalPhoneNumber": "(650) 253-0000",
+  "internationalPhoneNumber": "+1 650-253-0000",
+  "formattedAddress": "1600 Amphitheatre Pkwy, Mountain View, CA 94043, USA",
+  "addressComponents": [
+    {
+      "longText": "1600",
+      "shortText": "1600",
+      "types": [
+        "street_number"
+      ],
+      "languageCode": "en-US"
+    },
+    {
+      "longText": "Amphitheatre Parkway",
+      "shortText": "Amphitheatre Pkwy",
+      "types": [
+        "route"
+      ],
+      "languageCode": "en"
+    },
+    {
+      "longText": "Mountain View",
+      "shortText": "Mountain View",
+      "types": [
+        "locality",
+        "political"
+      ],
+      "languageCode": "en"
+    },
+    {
+      "longText": "Santa Clara County",
+      "shortText": "Santa Clara County",
+      "types": [
+        "administrative_area_level_2",
+        "political"
+      ],
+      "languageCode": "en"
+    },
+    {
+      "longText": "California",
+      "shortText": "CA",
+      "types": [
+        "administrative_area_level_1",
+        "political"
+      ],
+      "languageCode": "en"
+    },
+    {
+      "longText": "United States",
+      "shortText": "US",
+      "types": [
+        "country",
+        "political"
+      ],
+      "languageCode": "en"
+    },
+    {
+      "longText": "94043",
+      "shortText": "94043",
+      "types": [
+        "postal_code"
+      ],
+      "languageCode": "en-US"
+    },
+    {
+      "longText": "1351",
+      "shortText": "1351",
+      "types": [
+        "postal_code_suffix"
+      ],
+      "languageCode": "en-US"
+    }
+  ],
+  "plusCode": {
+    "globalCode": "849VCWC7+RV",
+    "compoundCode": "CWC7+RV Mountain View, CA, USA"
+  },
+  "location": {
+    "latitude": 37.4220541,
+    "longitude": -122.08532419999999
+  },
+  "viewport": {
+    "low": {
+      "latitude": 37.4206894697085,
+      "longitude": -122.08559193029149
+    },
+    "high": {
+      "latitude": 37.4233874302915,
+      "longitude": -122.08289396970851
+    }
+  },
+  "rating": 4.2,
+  "googleMapsUri": "https://maps.google.com/?cid=7793879817120868320&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYASAA",
+  "websiteUri": "https://about.google/locations/?region=north-america",
+  "regularOpeningHours": {
+    "openNow": false,
+    "periods": [
+      {
+        "open": {
+          "day": 1,
+          "hour": 8,
+          "minute": 0
+        },
+        "close": {
+          "day": 1,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "open": {
+          "day": 2,
+          "hour": 8,
+          "minute": 0
+        },
+        "close": {
+          "day": 2,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "open": {
+          "day": 3,
+          "hour": 8,
+          "minute": 0
+        },
+        "close": {
+          "day": 3,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "open": {
+          "day": 4,
+          "hour": 8,
+          "minute": 0
+        },
+        "close": {
+          "day": 4,
+          "hour": 17,
+          "minute": 0
+        }
+      },
+      {
+        "open": {
+          "day": 5,
+          "hour": 8,
+          "minute": 0
+        },
+        "close": {
+          "day": 5,
+          "hour": 17,
+          "minute": 0
+        }
+      }
+    ],
+    "weekdayDescriptions": [
+      "Monday: 8:00 AM – 5:00 PM",
+      "Tuesday: 8:00 AM – 5:00 PM",
+      "Wednesday: 8:00 AM – 5:00 PM",
+      "Thursday: 8:00 AM – 5:00 PM",
+      "Friday: 8:00 AM – 5:00 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "nextOpenTime": "2026-11-09T16:00:00Z"
+  },
+  "utcOffsetMinutes": -480,
+  "adrFormatAddress": "\u003cspan class=\"street-address\"\u003e1600 Amphitheatre Pkwy\u003c/span\u003e, \u003cspan class=\"locality\"\u003eMountain View\u003c/span\u003e, \u003cspan class=\"region\"\u003eCA\u003c/span\u003e \u003cspan class=\"postal-code\"\u003e94043-1351\u003c/span\u003e, \u003cspan class=\"country-name\"\u003eUSA\u003c/span\u003e",
+  "businessStatus": "OPERATIONAL",
+  "userRatingCount": 9599,
+  "iconMaskBaseUri": "https://maps.gstatic.com/mapfiles/place_api/icons/v2/generic_pinlet",
+  "iconBackgroundColor": "#78909C",
+  "displayName": {
+    "text": "Googleplex",
+    "languageCode": "en"
+  },
+  "primaryTypeDisplayName": {
+    "text": "Corporate Office",
+    "languageCode": "en-US"
+  },
+  "currentOpeningHours": {
+    "openNow": false,
+    "periods": [
+      {
+        "open": {
+          "day": 1,
+          "hour": 8,
+          "minute": 0,
+          "date": {
+            "year": 2026,
+            "month": 11,
+            "day": 9
+          }
+        },
+        "close": {
+          "day": 1,
+          "hour": 17,
+          "minute": 0,
+          "date": {
+            "year": 2026,
+            "month": 11,
+            "day": 9
+          }
+        }
+      },
+      {
+        "open": {
+          "day": 2,
+          "hour": 8,
+          "minute": 0,
+          "date": {
+            "year": 2026,
+            "month": 11,
+            "day": 10
+          }
+        },
+        "close": {
+          "day": 2,
+          "hour": 17,
+          "minute": 0,
+          "date": {
+            "year": 2026,
+            "month": 11,
+            "day": 10
+          }
+        }
+      },
+      {
+        "open": {
+          "day": 3,
+          "hour": 8,
+          "minute": 0,
+          "date": {
+            "year": 2026,
+            "month": 11,
+            "day": 11
+          }
+        },
+        "close": {
+          "day": 3,
+          "hour": 17,
+          "minute": 0,
+          "date": {
+            "year": 2026,
+            "month": 11,
+            "day": 11
+          }
+        }
+      },
+      {
+        "open": {
+          "day": 4,
+          "hour": 8,
+          "minute": 0,
+          "date": {
+            "year": 2026,
+            "month": 11,
+            "day": 12
+          }
+        },
+        "close": {
+          "day": 4,
+          "hour": 17,
+          "minute": 0,
+          "date": {
+            "year": 2026,
+            "month": 11,
+            "day": 12
+          }
+        }
+      },
+      {
+        "open": {
+          "day": 5,
+          "hour": 8,
+          "minute": 0,
+          "date": {
+            "year": 2026,
+            "month": 11,
+            "day": 13
+          }
+        },
+        "close": {
+          "day": 5,
+          "hour": 17,
+          "minute": 0,
+          "date": {
+            "year": 2026,
+            "month": 11,
+            "day": 13
+          }
+        }
+      }
+    ],
+    "weekdayDescriptions": [
+      "Monday: 8:00 AM – 5:00 PM",
+      "Tuesday: 8:00 AM – 5:00 PM",
+      "Wednesday: 8:00 AM – 5:00 PM",
+      "Thursday: 8:00 AM – 5:00 PM",
+      "Friday: 8:00 AM – 5:00 PM",
+      "Saturday: Closed",
+      "Sunday: Closed"
+    ],
+    "nextOpenTime": "2026-11-09T16:00:00Z"
+  },
+  "primaryType": "corporate_office",
+  "shortFormattedAddress": "1600 Amphitheatre Pkwy, Mountain View",
+  "editorialSummary": {
+    "text": "The global headquarters of Google, this campus encompasses offices, green space & recreation areas.",
+    "languageCode": "en"
+  },
+  "reviews": [
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/reviews/Ci9DQUlRQUNvZENodHljRjlvT213eldUQkROREZHZWpoNFdUTnRVV3RHYVhWUmRVRRAB",
+      "relativePublishTimeDescription": "2 months ago",
+      "rating": 1,
+      "text": {
+        "text": "ONE OF MY ON GOING EMAIL BATTLES WITH GOOGLE WHILE TRYING TO COMPLETE ONE OF THEIR AI CERTIFICATIONS. I HAVE RECEIVED ZERO HELP AND CURRENTLY CANT COMPLETE MY CERTIFICATION. THIS IS ONE EMAIL OF MANY DESCRIBING ONLY ONE OF THE ISSUES IM CURRENTLY DEALING WITH. KEEP THIS IN MIND WHEN THINKING ABOUT ANY OF THEIR CERTIFICATIONS PROGRAMS.\n\nWhy should I have to pay for an upgrade?\nWhen I signed up for the Google course I received 3 FREE months of goggle AI pro.\nWhy should I have to pay for an upgrade if I have a free trial of that SPECIFICALLY for the course. It's explicitly stated the free trial is for completion of the course and to use and build after the course.\n\nAlso, does Google not think it's RELEVANT information to put out to its users that\n\n\" IF YOU ALREADY HAVE A GOOGLE ACCOUNT YOU CANT RECEIVE THE 3 MONTH TRIAL\"\n\nAt least that's what you told me a couple emails ago. \"Because I currently have a Google storage account I can't have another account for the trial\".\n\nThe story keeps changing and the end result is the same I can't complete the course because of issues on Google's end. Along with Google continuing to tell me to tell me TO BUY AND UPGRADE TO COMPLETE THE COURSE WHEN I SUPPOSEDLY WAS GIVEN A 3 MONTH TRAIL OF GOOGLE AI PRO TO USE FOR THIS COURSE.\n\nso now I'm stuck and can't move forward with my certification. What am I supposed to do?\n\n-STUDENT",
+        "languageCode": "en"
+      },
+      "originalText": {
+        "text": "ONE OF MY ON GOING EMAIL BATTLES WITH GOOGLE WHILE TRYING TO COMPLETE ONE OF THEIR AI CERTIFICATIONS. I HAVE RECEIVED ZERO HELP AND CURRENTLY CANT COMPLETE MY CERTIFICATION. THIS IS ONE EMAIL OF MANY DESCRIBING ONLY ONE OF THE ISSUES IM CURRENTLY DEALING WITH. KEEP THIS IN MIND WHEN THINKING ABOUT ANY OF THEIR CERTIFICATIONS PROGRAMS.\n\nWhy should I have to pay for an upgrade?\nWhen I signed up for the Google course I received 3 FREE months of goggle AI pro.\nWhy should I have to pay for an upgrade if I have a free trial of that SPECIFICALLY for the course. It's explicitly stated the free trial is for completion of the course and to use and build after the course.\n\nAlso, does Google not think it's RELEVANT information to put out to its users that\n\n\" IF YOU ALREADY HAVE A GOOGLE ACCOUNT YOU CANT RECEIVE THE 3 MONTH TRIAL\"\n\nAt least that's what you told me a couple emails ago. \"Because I currently have a Google storage account I can't have another account for the trial\".\n\nThe story keeps changing and the end result is the same I can't complete the course because of issues on Google's end. Along with Google continuing to tell me to tell me TO BUY AND UPGRADE TO COMPLETE THE COURSE WHEN I SUPPOSEDLY WAS GIVEN A 3 MONTH TRAIL OF GOOGLE AI PRO TO USE FOR THIS COURSE.\n\nso now I'm stuck and can't move forward with my certification. What am I supposed to do?\n\n-STUDENT",
+        "languageCode": "en"
+      },
+      "authorAttribution": {
+        "displayName": "Sergio",
+        "uri": "https://www.google.com/maps/contrib/103052621459630065898/reviews",
+        "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjW6FxPzxA-S2obnZ6txw9oarrRSO4NZRqwkvFZ8IlzKjqaIBwPs=s128-c0x00000000-cc-rp-mo"
+      },
+      "publishTime": "2026-08-17T14:16:30.002322260Z",
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=Ci9DQUlRQUNvZENodHljRjlvT213eldUQkROREZHZWpoNFdUTnRVV3RHYVhWUmRVRRAB&d=17924085&t=1&wv=1",
+      "googleMapsUri": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT213eldUQkROREZHZWpoNFdUTnRVV3RHYVhWUmRVRRAB!2m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    },
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/reviews/Ci9DQUlRQUNvZENodHljRjlvT21GNmMzQlVUME0wYjJaRlQzaEhTV2hQZEhaVVdXYxAB",
+      "relativePublishTimeDescription": "3 months ago",
+      "rating": 1,
+      "text": {
+        "text": "Totally disappointed with Google's decision to drop Google assistant and force Gemini AI down our throats.   A few months ago my phone switched to Gemini and the interface with my vehicle was totally unusable.  The conversation voice is ridiculous.  I don't need emotion from AI.  I need my interface to work.  Stop getting cute Google.   Be efficient instead.",
+        "languageCode": "en"
+      },
+      "originalText": {
+        "text": "Totally disappointed with Google's decision to drop Google assistant and force Gemini AI down our throats.   A few months ago my phone switched to Gemini and the interface with my vehicle was totally unusable.  The conversation voice is ridiculous.  I don't need emotion from AI.  I need my interface to work.  Stop getting cute Google.   Be efficient instead.",
+        "languageCode": "en"
+      },
+      "authorAttribution": {
+        "displayName": "William “Bill” Anderson",
+        "uri": "https://www.google.com/maps/contrib/109891639436386664079/reviews",
+        "photoUri": "https://lh3.googleusercontent.com/a/ACg8ocIyX0OSuzIeIDvBwHARXDKVyASTRzvxWizGAGtSysDBC3jDdg=s128-c0x00000000-cc-rp-mo-ba3"
+      },
+      "publishTime": "2026-08-06T02:16:55.746148736Z",
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=Ci9DQUlRQUNvZENodHljRjlvT21GNmMzQlVUME0wYjJaRlQzaEhTV2hQZEhaVVdXYxAB&d=17924085&t=1&wv=1",
+      "googleMapsUri": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT21GNmMzQlVUME0wYjJaRlQzaEhTV2hQZEhaVVdXYxAB!2m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    },
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/reviews/Ci9DQUlRQUNvZENodHljRjlvT25KUUxUVkZXVU5pU1VObVpVNUpabFV5WlhSa1RWRRAB",
+      "relativePublishTimeDescription": "4 months ago",
+      "rating": 1,
+      "text": {
+        "text": "If youre going to force me to use only your apps. The least you could do is ensure your app is better then my preferred apps and make it where I can keep my customizations. I had them for a realise. Your apps aren't better. And now have to deal with my old issues that I had fixed with my preferred apps. Stop being greedy and go back to being good. Not even your actual search engine is good anymore. The AI isnt actual ai and all it does is lie to you make things harder to look up. But you force it to where you have to be the one used. Its annoying. Your company was created to help people, but seems yall lost sight of that within a decade of making money and getting popular. Now your lost and getting worse.",
+        "languageCode": "en"
+      },
+      "originalText": {
+        "text": "If youre going to force me to use only your apps. The least you could do is ensure your app is better then my preferred apps and make it where I can keep my customizations. I had them for a realise. Your apps aren't better. And now have to deal with my old issues that I had fixed with my preferred apps. Stop being greedy and go back to being good. Not even your actual search engine is good anymore. The AI isnt actual ai and all it does is lie to you make things harder to look up. But you force it to where you have to be the one used. Its annoying. Your company was created to help people, but seems yall lost sight of that within a decade of making money and getting popular. Now your lost and getting worse.",
+        "languageCode": "en"
+      },
+      "authorAttribution": {
+        "displayName": "Caitlyn Clay",
+        "uri": "https://www.google.com/maps/contrib/107572650819719120895/reviews",
+        "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjUWyKQkieWb102gE3iTa2ctOtPwPmkQrLo-IBEI7uzHAtKj5QMe=s128-c0x00000000-cc-rp-mo-ba2"
+      },
+      "publishTime": "2026-07-07T15:31:46.456939644Z",
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=Ci9DQUlRQUNvZENodHljRjlvT25KUUxUVkZXVU5pU1VObVpVNUpabFV5WlhSa1RWRRAB&d=17924085&t=1&wv=1",
+      "googleMapsUri": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25KUUxUVkZXVU5pU1VObVpVNUpabFV5WlhSa1RWRRAB!2m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    },
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/reviews/Ci9DQUlRQUNvZENodHljRjlvT2xGRU9Ia3hRbkJFVFhkRlFsVjBSWE5XU0ZOUk5tYxAB",
+      "relativePublishTimeDescription": "3 months ago",
+      "rating": 1,
+      "text": {
+        "text": "I’m very upset with Google at this time. I’ve had a specific email for almost 20 yrs now and because I HAVENT BEEN ABLE TO ACCESS IT FOR AWHILE they are threatening to delete my account. The phone number for recovery is not a number I have anymore. And none of the options include using my recovery email(which I still access and use regularly). It’s a god damn joke. I’m swearing off Google and android all together. I’m gonna delete all my gmails soon. I’m so upset, that old acct meant everything to me and Google is doing EVERYTHING it can not to let me into it. GOOGLE IS NO LONGER USER FRIWNDLY. THEY HAVE REPLACED THEIR HUMAN CUSTOMER SERVICE WITH AI CRAP THAT CANT EVEN HELP YOU!!! BE BETTER GOOGLE!!!!!!",
+        "languageCode": "en"
+      },
+      "originalText": {
+        "text": "I’m very upset with Google at this time. I’ve had a specific email for almost 20 yrs now and because I HAVENT BEEN ABLE TO ACCESS IT FOR AWHILE they are threatening to delete my account. The phone number for recovery is not a number I have anymore. And none of the options include using my recovery email(which I still access and use regularly). It’s a god damn joke. I’m swearing off Google and android all together. I’m gonna delete all my gmails soon. I’m so upset, that old acct meant everything to me and Google is doing EVERYTHING it can not to let me into it. GOOGLE IS NO LONGER USER FRIWNDLY. THEY HAVE REPLACED THEIR HUMAN CUSTOMER SERVICE WITH AI CRAP THAT CANT EVEN HELP YOU!!! BE BETTER GOOGLE!!!!!!",
+        "languageCode": "en"
+      },
+      "authorAttribution": {
+        "displayName": "Amanda Drake",
+        "uri": "https://www.google.com/maps/contrib/111781672579322826997/reviews",
+        "photoUri": "https://lh3.googleusercontent.com/a/ACg8ocIDewIz4Qz04edcy3-1G247YdveIzAYvwJ0E03n9GRHfpCHoQ=s128-c0x00000000-cc-rp-mo"
+      },
+      "publishTime": "2026-08-10T21:14:33.094222571Z",
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=Ci9DQUlRQUNvZENodHljRjlvT2xGRU9Ia3hRbkJFVFhkRlFsVjBSWE5XU0ZOUk5tYxAB&d=17924085&t=1&wv=1",
+      "googleMapsUri": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2xGRU9Ia3hRbkJFVFhkRlFsVjBSWE5XU0ZOUk5tYxAB!2m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    },
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/reviews/Ci9DQUlRQUNvZENodHljRjlvT2tjMWFXVlBOWEJ5YmprMU5EQlVhUzFxYVhrNWVWRRAB",
+      "relativePublishTimeDescription": "4 months ago",
+      "rating": 1,
+      "text": {
+        "text": "Horrible customer service. I had to replace my right earbud for the Pixel pro 2. I spent 74.41 on March 4th for a new earbud and that earbud died in June. I went through the RMA process and they sent me a  replacement. It was supposed to be a right ear bud. A left earbud was sent instead. I understand mistakes happen but after contacting the support team with something I thought would be an easy fix has been a nightmare. Extremely displeased with the google team response \" We cannot process replacement for a single bud \" So now I have a brand new left earbud still in the original package that I do not need.\nCustomer service is the backbone of every company and Googles is failing them.",
+        "languageCode": "en"
+      },
+      "originalText": {
+        "text": "Horrible customer service. I had to replace my right earbud for the Pixel pro 2. I spent 74.41 on March 4th for a new earbud and that earbud died in June. I went through the RMA process and they sent me a  replacement. It was supposed to be a right ear bud. A left earbud was sent instead. I understand mistakes happen but after contacting the support team with something I thought would be an easy fix has been a nightmare. Extremely displeased with the google team response \" We cannot process replacement for a single bud \" So now I have a brand new left earbud still in the original package that I do not need.\nCustomer service is the backbone of every company and Googles is failing them.",
+        "languageCode": "en"
+      },
+      "authorAttribution": {
+        "displayName": "anthony gonzales",
+        "uri": "https://www.google.com/maps/contrib/116672639511024316362/reviews",
+        "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjXhc2X7Ez80Nwb6nHo7zKskP9Vfn_oKPi5N99mmuHVncwi32js=s128-c0x00000000-cc-rp-mo"
+      },
+      "publishTime": "2026-07-11T03:36:30.526368991Z",
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=Ci9DQUlRQUNvZENodHljRjlvT2tjMWFXVlBOWEJ5YmprMU5EQlVhUzFxYVhrNWVWRRAB&d=17924085&t=1&wv=1",
+      "googleMapsUri": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tjMWFXVlBOWEJ5YmprMU5EQlVhUzFxYVhrNWVWRRAB!2m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    }
+  ],
+  "photos": [
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/photos/AV-0GLf7p1x6DCkcRbiCT_hXrNwHzhQw8s9WeklzfpTDNbzV7oRLtNkyUGjLhKBaNhKEWnyBjihZxj-s5lbmqIWhawaH69z87qsQR24L4HtMG6-v7UR1uBGdbT1FRyJW_-hYUA0LgwuKJCqnWkh5WDf3TS6jeUD6DNAeLJdA0GFllB8dyQo2eOV66bXMNjn-uBsg7g-ipgXTu8f35_NIK0rPuxASQ47lLwo3OauIV6F8e3P8qhKmncTH_vxZUPZmTk2SAB0KDe5A2JAGbAGz7e-DtPlp2KThrlEZhaoWbf-tZ6rkpwu3X_rZl-f6u6zaGu2_XFgJKLz0HUv087NqfCW5SA16LczU5jHF8pn97gFbx2zR2twtZ6O_r4v1P5LxZ2jXcPa_dJKHxGg7wYWoTqmgvrQIIB18",
+      "widthPx": 4032,
+      "heightPx": 3024,
+      "authorAttributions": [
+        {
+          "displayName": "周雋Jean Chow",
+          "uri": "https://maps.google.com/maps/contrib/115966502285988585651",
+          "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjUHx2VmwFABKfbRFp3SjujkqaOrVxn6krxZdXr61TKVQJJZQ04V=s100-p-k-no-mo"
+        }
+      ],
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=!1e10!2sCIHM0ogKEICAgICs693WrQE&t=27&cb_client=maps_api_places.places_api&hl=en-US",
+      "googleMapsUri": "https://www.google.com/maps/place//data=!3m4!1e2!3m2!1sCIHM0ogKEICAgICs693WrQE!2e10!4m2!3m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    },
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/photos/AV-0GLfmtoE3yfth17sa2jJOtzbd5YKeOR4s80_GGdyifVP1Hy9iarW8y79GAzZuFnlcV0TeMhEiYwGVlCEzZuIiYrJXfC8WK3Q_JLOS06iATkufoOaOTDtSS568k81esiZ9UL-BOnUgaJqwdA8tlMyJI6n9Ur9yRWGGT2yIe4jTKdARfyg3UQ-S9uOQswSQ7idRDcN-qE-41Mi7ShqUE2_r9nNUrSWG9Mn9rkpVk_ZFDhs2MHbN1JK1zNVIoyILbpcJrmHuRBLEHfAWLw0DbJNkSKzIoamLLdZfXofz7VwYmeA3xKgBXXAoomcoGvlB1_7kzVtE8kjBR8pumHvexCvIgaAr3_D0uycXZbIZUMOrrjt7sukWC-c9NFLVBwzpv7_hkJmEFIsVAhUvqXNtGG3v9byzz2yfZaKb57jAiJnJ8dcZHQ",
+      "widthPx": 1000,
+      "heightPx": 750,
+      "authorAttributions": [
+        {
+          "displayName": "Alamine Hadrati",
+          "uri": "https://maps.google.com/maps/contrib/107180963885482222151",
+          "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjWoOjdvQFWiYTzpPVVdHoHq4GAz43bluHXDM1TRjopFmg1ykZo=s100-p-k-no-mo"
+        }
+      ],
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=!1e10!2sCIABIhCtmZMgUY4ZCTuNRcGT_cBd&t=27&cb_client=maps_api_places.places_api&hl=en-US",
+      "googleMapsUri": "https://www.google.com/maps/place//data=!3m4!1e2!3m2!1sCIABIhCtmZMgUY4ZCTuNRcGT_cBd!2e10!4m2!3m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    },
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/photos/AV-0GLf8ZkWgk5BMfeCFq2P9k5jSngiubzF7qtx-7UDWzFX2nK725UzhXgFU9HO6w13fkicih2zc11hxyg_VMQ354iHnQEc0dyJBA0zelV_omB-R13yoUVl4Vf4MfDX6agL0vr94iR6btSbNCdW3HweSLUM074DHTMlxV2WmNfdVWyZJGEB8OvwLO0CY51LOwLcS_9PUC_k0XaDcSEYBdSvWPOsDyaVYELfSWyHdt2cQZQQp5aCugnYqeWAbe5AeKnEdjT6dYz_O-CgHbqScLGdjbVeecQIjQRt_SyIXHecWbgar6gxLBjxWSCjOM2BT2arBM2KZL_KV4TGdPhkg6OOxY74s607IX0Uejkc_xZJH0r1bTsCTueT5tcTuXT1U4plqoyWPPqPwFgM31NITtZFBbQ9AKgA",
+      "widthPx": 4032,
+      "heightPx": 3024,
+      "authorAttributions": [
+        {
+          "displayName": "Lucy DePaula",
+          "uri": "https://maps.google.com/maps/contrib/117393869793804152416",
+          "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjUosh4nQe4F5_VfJLgUap7x5HvPIf7u1ElZspfih8fG8fRf-0yG=s100-p-k-no-mo"
+        }
+      ],
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=!1e10!2sCIHM0ogKEICAgIDU45vwFQ&t=27&cb_client=maps_api_places.places_api&hl=en-US",
+      "googleMapsUri": "https://www.google.com/maps/place//data=!3m4!1e2!3m2!1sCIHM0ogKEICAgIDU45vwFQ!2e10!4m2!3m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    },
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/photos/AV-0GLc04md808NBhzplcgr8vBcmwQlTPSrs41FDQnlM3_ltfEmh4vKXGa3DYwZiym6ngn-cDnvtPrsu03tj0oXJQUN555UUfEy9-s_ygT6k17yECj1IEErY-l0tFhAPFjeH5W4jWOYh9dB8sH3BHweAg7XHkdk_R9Y4Pwz9-hfOs4RJrNFhYjQ3aJ0Z_v_Hi5ZzVZ0ZMgreppayhJQ3h5yTp6lqfTs_XQPPsIp_yCxHgf243DMW4FllmvRAaDh5kjAFZzyiPzVLwPFtv6K3CZ1F8tvOVvZ0C0M30FQn-QsGhamYfRz9KhOFdbsPHiOVtpyBotNExqXgmkMvlgk_D8dpcmlvALgrbkkCaAwmsPk1UFhuffIzHJJOPXQSt37SjMzmSVZLA8bswcW7zql6wJvm4peEtpE",
+      "widthPx": 4032,
+      "heightPx": 3024,
+      "authorAttributions": [
+        {
+          "displayName": "Welly Lee",
+          "uri": "https://maps.google.com/maps/contrib/117984582759564448246",
+          "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjVjIhU61rT0vo0xDMm2ILTB7bbtfGtHjO1KEv8ot3XSZS1dA83O=s100-p-k-no-mo"
+        }
+      ],
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=!1e10!2sCIHM0ogKEICAgICU1c-dLA&t=27&cb_client=maps_api_places.places_api&hl=en-US",
+      "googleMapsUri": "https://www.google.com/maps/place//data=!3m4!1e2!3m2!1sCIHM0ogKEICAgICU1c-dLA!2e10!4m2!3m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    },
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/photos/AV-0GLcjqs6nM7RaSbEOkbpdrZ_zuO63byb9xkR-Wcx2fjY4nGd7RfdSsawBQz9WMy3bstovjpo_iCX7zOAc4UC-IGTIp-p8874OONxoDLj2kU_ti1Gx60JkDm7oZ-Qtaugi1jDzsmC-WVljzJcumYrBXmhrRYvxdcVamiXn_8AsahGB9F9gBdRwgNBw3PYmo2_7MfDLr-uiM_Zn_luEEH3rlWmfiH4B7KpPdGJ2z6aivnymsC_0hkKNSk2wtBa-TOxeUhcVB55YnTLBWRRWg42T34Sq-cS5y1A4uP8v6aesmYTjZQaaFbJn7y0l0Sf78IW-xwxFxh_OCOg-myzGwZYpOf1b2FH1pSBUHTRSuJ7R-ehY4gxMqhLC9WpIJshi-Ub0m5Qdr3zJgcyx6RsWBGhayNTeBVIZ7nE",
+      "widthPx": 1731,
+      "heightPx": 1154,
+      "authorAttributions": [
+        {
+          "displayName": "Klugtscheisser",
+          "uri": "https://maps.google.com/maps/contrib/117855073372519923016",
+          "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjU6PT3ABCHridyZr865fsoEw3547yYuOh6F5bb4ob5n1G3oEL9_=s100-p-k-no-mo"
+        }
+      ],
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=!1e10!2sCIHM0ogKEICAgIDu6ruipAE&t=27&cb_client=maps_api_places.places_api&hl=en-US",
+      "googleMapsUri": "https://www.google.com/maps/place//data=!3m4!1e2!3m2!1sCIHM0ogKEICAgIDu6ruipAE!2e10!4m2!3m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    },
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/photos/AV-0GLdRgiMCPDOgPS7wWCrdcilzAbCbp7mlv9VCDXgQWeVhUqEMdSKtZpOcyPiOsEVusBdeaZL4n4E2rWgx5Oho-ep52208v_P7x-xZLV96kuBiBfLCv0if_aWbnfk7Lz-aLPP9-CkNNkHQc1rGabJBoVsBKfk2_4gKFSenSmI0Yn2O4Z2RU3HKZmGO2H628HT8nthRfn0bFNbxDWAZO0997ax6FBtr9qNqYIs_Q7GWH_AerZOO2TSWxhprqG0bL7QngqH5b_oLWuDNadM9Zde32mbxjuXeaB2CUrhtNgKo35l_-MkHAye1VAW7nXFcs_IGHsXPZ4QukHtZW2mFM1yzTNWwC0pJtYiDEbYK5H0Lj6AebO0vyLTEAyFHzS11-6s91v_WzIY1Avy0fn07zj2-HJegkCa4UVg",
+      "widthPx": 4080,
+      "heightPx": 3072,
+      "authorAttributions": [
+        {
+          "displayName": "Avtandil Kikabidze",
+          "uri": "https://maps.google.com/maps/contrib/117557971212981255860",
+          "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjWHikd4T1gcBVL2xaXmWCekoa8mW4C7gSBbT4E54uJwdHWZ-hcYYg=s100-p-k-no-mo"
+        }
+      ],
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=!1e10!2sCIHM0ogKEICAgICx9JrwvQE&t=27&cb_client=maps_api_places.places_api&hl=en-US",
+      "googleMapsUri": "https://www.google.com/maps/place//data=!3m4!1e2!3m2!1sCIHM0ogKEICAgICx9JrwvQE!2e10!4m2!3m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    },
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/photos/AV-0GLdDLjHtsyxRIrlodnNUb3OeUU03r9me7Vtv6GTdzVeJCp_8bibcOS2ROSyOJ4jh5ZzG3dvdSN4__AVk9HdLY51WnaiinCtjvtapSXRE7ZtmSvS8AGLmrDM_jIoeWky-FY13x80lC1j2-wwohYuQWSZMr9adUTi0oBG6CzioBV7BFdclX1YwVUK7H3w77Bn2KvDq75ZlnLnCyywiNhawIRHe1osKccZQ0dBAd8VqoNfMLJbYTET72cJB36a23FDvi-PzOkWRNo4sWgQVe0WF4qWDsy5DUb8k28pyAqGWd6Qr2ay26H8Xs-vxgWztqBlhCYp-wIaQvxB26bqc4MC2Ki_12YyaqOz_8QhsWtoiJ9iTrLQRnj3_KfZFQ8h9maNmCs6it9GhjoLxQdLXk6cricB28QRgxuA",
+      "widthPx": 3024,
+      "heightPx": 4032,
+      "authorAttributions": [
+        {
+          "displayName": "Lawrence Tan",
+          "uri": "https://maps.google.com/maps/contrib/100767900687815088069",
+          "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjWLiu99mXr5jkPLsiQsJo7Q4mpq5-Hpuyz72IXc7mg4BTe3zeNGPA=s100-p-k-no-mo"
+        }
+      ],
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=!1e10!2sCIHM0ogKEICAgIDkzMez6AE&t=27&cb_client=maps_api_places.places_api&hl=en-US",
+      "googleMapsUri": "https://www.google.com/maps/place//data=!3m4!1e2!3m2!1sCIHM0ogKEICAgIDkzMez6AE!2e10!4m2!3m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    },
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/photos/AV-0GLeTEtlaPc3Fu2gC4gOb2GSyz_z6zxt0773zATFy-ip8FHcpDkpQWmzU17zIvyj3tJynGiWkhuiNPAjF3VI6_rzi93c3Hm07FzGviXo-8j1WN54IXyonGejWcr3IKRxZkopgtjksYlk1TPsTTFSlBkkhyEAOuV-1AA5FeWzJyQqc38tLiVbJC3HjeE5UdC8D6QfQ6sTMhtzDgR-3miAVfi7idIAuh7GBTb-WkxNALDGYnb-WWwq25k6yuoqaF7GUsF7o7z_aaqSbkrsjZQ2CxknpUYCPTr4TNWbez371g2NeTL62t93JBxIDhikWkg3J4chVK7MqxXwkUikbIDAM61cc4PI52x255ON8V1PuRv4_FmEvTUh6-_fGdLX62-96WVYDQjLZ6OMoYe_2L0P8Kz5mzE2w2X0",
+      "widthPx": 4032,
+      "heightPx": 3024,
+      "authorAttributions": [
+        {
+          "displayName": "Jota ypunto",
+          "uri": "https://maps.google.com/maps/contrib/111560452835833490678",
+          "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjXD5fdTdbu8FxzJ0pRcR08tfS2uAwfv36GxOdxNMm67MUIFL_I7aw=s100-p-k-no-mo"
+        }
+      ],
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=!1e10!2sCIHM0ogKEICAgICkoOq30AE&t=27&cb_client=maps_api_places.places_api&hl=en-US",
+      "googleMapsUri": "https://www.google.com/maps/place//data=!3m4!1e2!3m2!1sCIHM0ogKEICAgICkoOq30AE!2e10!4m2!3m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    },
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/photos/AV-0GLeFyK7zLh8dvssxy5H1UPir7dWGj99e55lNf0_QNNJUhVOf0eecuAB_XJ4ffIsI8SIWxk_Qx_9jBxMQjV2rFmAfOjFQf-Br9jhdmEsX9vDcmcH1wwL0-bSuECedlykMiiBQeWdKBFkWrYEJJtJy7t5w5OzBdcGh0BI6AgmYDybQbrlwz8dOOXfNqezaPFsCqedKTH_eG389_bFrCBgPehoFkoAjy_ILJu1M-WSrOiC8c0FaBIxsEOh4AN_bXe8ibB3S7E-jKt8Q1xJUUR34tuTpNNdSUJWoyMYpR4vdeHldM3AVipusPBQ6JYefbmhuoh-YUZUIH2CR2wNqNfKWkDBnKLfykl7ZaeWyiyO8EirS_XNTIADFMOqNhMX1SvwMAdLjOf1EW5_KtYrCXzalWUv_tlE9VZc",
+      "widthPx": 2992,
+      "heightPx": 2992,
+      "authorAttributions": [
+        {
+          "displayName": "Goesto Restaurants",
+          "uri": "https://maps.google.com/maps/contrib/100937215263274423463",
+          "photoUri": "https://lh3.googleusercontent.com/a/ACg8ocK6Y0LpqErOTdO9NcZ4WMCMvmqvlsyKHqoV8X-qhls3mcGjlw=s100-p-k-no-mo"
+        }
+      ],
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=!1e10!2sCIHM0ogKEICAgICuqtPJ2QE&t=27&cb_client=maps_api_places.places_api&hl=en-US",
+      "googleMapsUri": "https://www.google.com/maps/place//data=!3m4!1e2!3m2!1sCIHM0ogKEICAgICuqtPJ2QE!2e10!4m2!3m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    },
+    {
+      "name": "places/ChIJj61dQgK6j4AR4GeTYWZsKWw/photos/AV-0GLdPBhcxoe6eZ2dGjBehGB0vb1-xTWPG71T5VPCHDGrq-6A3ppY8-FD3M0Z1B0RWBJHSfWA4Ze1wsqOBEfcX8YO23HpyJg020q4SuudoG6vG-vO_Jk9AkHg9B-3VsQlSnkbgRKi6p2iUFt0wQhRdCL3w8FZUntzvhfzDDDcNdB1mnKNn83ZI7LPhLdtLLjtAt8sSYaAp1MLxHGFibF31yGoepqsmmJg1NQUg2D9BV6VNxtfMls0gcvSGtuQVG-jyb6R6mIliTNvmW7igI9sSEh0qqmc-Roc58-HYHuDrPN7kmpmSAB0Af3nadeU_n08Y0zOmiN_xrtvUcg8zdpkGSblbT4KXzBzpASUqEwHGdX7tTNYJMcwmJu02qVgtvRm-7WzF4AnvPiHqIaQpY4iflPgMYXBxx1P5Bj7FA__lxm7YzA",
+      "widthPx": 3024,
+      "heightPx": 4032,
+      "authorAttributions": [
+        {
+          "displayName": "마석우 (SeogWoo Ma)",
+          "uri": "https://maps.google.com/maps/contrib/100158129065345439250",
+          "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjVHmkCvRKh9-rWf10A5bUzWGtWpuEOHNA2OZ13KeAvvAQ3nostolw=s100-p-k-no-mo"
+        }
+      ],
+      "flagContentUri": "https://www.google.com/local/content/rap/report?postId=!1e10!2sCIABIhDddvtfFSMfS1tz83ibBDRu&t=27&cb_client=maps_api_places.places_api&hl=en-US",
+      "googleMapsUri": "https://www.google.com/maps/place//data=!3m4!1e2!3m2!1sCIABIhDddvtfFSMfS1tz83ibBDRu!2e10!4m2!3m1!1s0x808fba02425dad8f:0x6c296c66619367e0"
+    }
+  ],
+  "accessibilityOptions": {
+    "wheelchairAccessibleParking": true,
+    "wheelchairAccessibleEntrance": true
+  },
+  "pureServiceAreaBusiness": false,
+  "addressDescriptor": {
+    "landmarks": [
+      {
+        "name": "places/ChIJN8KDNnq7j4AR18Xh9LVB4c4",
+        "placeId": "ChIJN8KDNnq7j4AR18Xh9LVB4c4",
+        "displayName": {
+          "text": "Google B43",
+          "languageCode": "en"
+        },
+        "types": [
+          "establishment",
+          "point_of_interest"
+        ],
+        "straightLineDistanceMeters": 124.09476,
+        "travelDistanceMeters": 244.21744
+      },
+      {
+        "name": "places/ChIJ1yjFJ1-7j4ARG_RVqFD1h7k",
+        "placeId": "ChIJ1yjFJ1-7j4ARG_RVqFD1h7k",
+        "displayName": {
+          "text": "Google B40",
+          "languageCode": "en"
+        },
+        "types": [
+          "establishment",
+          "point_of_interest"
+        ],
+        "straightLineDistanceMeters": 191.40057,
+        "travelDistanceMeters": 312.9823
+      },
+      {
+        "name": "places/ChIJL4yruhy6j4AR2SldohThsJo",
+        "placeId": "ChIJL4yruhy6j4AR2SldohThsJo",
+        "displayName": {
+          "text": "Google Athletic Recreation Field Park (GARField)",
+          "languageCode": "en"
+        },
+        "types": [
+          "establishment",
+          "point_of_interest"
+        ],
+        "straightLineDistanceMeters": 312.62656,
+        "travelDistanceMeters": 415.32132
+      },
+      {
+        "name": "places/ChIJpcZsz5K7j4AR6vGsP80OBBo",
+        "placeId": "ChIJpcZsz5K7j4AR6vGsP80OBBo",
+        "displayName": {
+          "text": "Google B42",
+          "languageCode": "en"
+        },
+        "types": [
+          "establishment",
+          "point_of_interest"
+        ],
+        "straightLineDistanceMeters": 27.992899,
+        "travelDistanceMeters": 210.43866
+      },
+      {
+        "name": "places/ChIJ__8_MQK6j4ARJkaAR_f-2i4",
+        "placeId": "ChIJ__8_MQK6j4ARJkaAR_f-2i4",
+        "displayName": {
+          "text": "Google Mountain View - 1098 Alta",
+          "languageCode": "en"
+        },
+        "types": [
+          "establishment",
+          "point_of_interest"
+        ],
+        "straightLineDistanceMeters": 217.47177,
+        "travelDistanceMeters": 378.19193
+      }
+    ],
+    "areas": [
+      {
+        "name": "places/ChIJF4Yf2Ry7j4AR__1AkytDyAE",
+        "placeId": "ChIJF4Yf2Ry7j4AR__1AkytDyAE",
+        "displayName": {
+          "text": "Googleplex",
+          "languageCode": "en"
+        },
+        "containment": "WITHIN"
+      }
+    ]
+  },
+  "googleMapsLinks": {
+    "directionsUri": "https://www.google.com/maps/dir//''/data=!4m7!4m6!1m1!4e2!1m2!1m1!1s0x808fba02425dad8f:0x6c296c66619367e0!3e0?g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYASAA",
+    "placeUri": "https://maps.google.com/?cid=7793879817120868320&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYASAA",
+    "writeAReviewUri": "https://www.google.com/maps/place//data=!4m3!3m2!1s0x808fba02425dad8f:0x6c296c66619367e0!12e1?g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYASAA",
+    "reviewsUri": "https://www.google.com/maps/place//data=!4m4!3m3!1s0x808fba02425dad8f:0x6c296c66619367e0!9m1!1b1?g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYASAA",
+    "photosUri": "https://www.google.com/maps/place//data=!4m3!3m2!1s0x808fba02425dad8f:0x6c296c66619367e0!10e5?g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYASAA"
+  },
+  "timeZone": {
+    "id": "America/Los_Angeles"
+  },
+  "postalAddress": {
+    "regionCode": "US",
+    "languageCode": "en-US",
+    "postalCode": "94043-1351",
+    "administrativeArea": "California",
+    "locality": "Mountain View",
+    "addressLines": [
+      "1600 Amphitheatre Pkwy"
+    ]
+  },
+  "googleMapsTypeLabel": {
+    "text": "Corporate Campus",
+    "languageCode": "en-US"
+  },
+  "navigationPoints": [
+    {
+      "navigationPointToken": "ChIJgzsGGiK2QkARmfMxxFaFXsASEgmPrV1CArqPgBHgZ5NhZmwpbBoSCY-tXUICuo-AEeBnk2FmbClsIhIJheWWffi5j4AREM_8CnFgEKY",
+      "location": {
+        "latitude": 37.4229157,
+        "longitude": -122.08342080000001
+      },
+      "travelModes": [
+        "DRIVE"
+      ],
+      "usages": [
+        "PARKING"
+      ]
+    },
+    {
+      "navigationPointToken": "ChIJPIj44ua1QkARhM97CE-FXsASEgmPrV1CArqPgBHgZ5NhZmwpbBoSCY-tXUICuo-AEeBnk2FmbClsIhIJhdWGuvi5j4ARsqz8RpmIK2o",
+      "location": {
+        "latitude": 37.4211086,
+        "longitude": -122.0829488
+      },
+      "travelModes": [
+        "DRIVE"
+      ],
+      "usages": [
+        "PARKING"
+      ]
+    },
+    {
+      "navigationPointToken": "ChIJpo6f1-m1QkARiax_IXWFXsASEgmPrV1CArqPgBHgZ5NhZmwpbBoSCY-tXUICuo-AEeBnk2FmbClsIhIJeaiDQQK6j4AR6FsjUSfFgfo",
+      "location": {
+        "latitude": 37.4211988,
+        "longitude": -122.0852741
+      },
+      "travelModes": [
+        "DRIVE"
+      ],
+      "usages": [
+        "PARKING"
+      ]
+    },
+    {
+      "navigationPointToken": "ChIJBebXxSO2QkARr6sT4XCFXsASEgmPrV1CArqPgBHgZ5NhZmwpbBoSCY-tXUICuo-AEeBnk2FmbClsIhIJm5cWkwK6j4AR5GQ_dDUA2Fc",
+      "location": {
+        "latitude": 37.422966699999996,
+        "longitude": -122.08501460000001
+      },
+      "travelModes": [
+        "DRIVE"
+      ],
+      "usages": [
+        "PARKING"
+      ]
+    },
+    {
+      "navigationPointToken": "ChIJWDPXDuu1QkAR6x9EMmSFXsASEgmPrV1CArqPgBHgZ5NhZmwpbBoSCY-tXUICuo-AEeBnk2FmbClsIhIJFW4PCwK6j4AR-5HY2ty03HU",
+      "location": {
+        "latitude": 37.4212359,
+        "longitude": -122.0842405
+      },
+      "travelModes": [
+        "WALK"
+      ]
+    },
+    {
+      "navigationPointToken": "ChIJ4fSJlwK2QkAR3npeO2KFXsASEgmPrV1CArqPgBHgZ5NhZmwpbBoSCY-tXUICuo-AEeBnk2FmbClsIhIJ99ccegK6j4AR8L6YeGDAfc4",
+      "location": {
+        "latitude": 37.4219541,
+        "longitude": -122.08412059999998
+      },
+      "travelModes": [
+        "WALK"
+      ]
+    },
+    {
+      "navigationPointToken": "ChIJULhoEga2QkARkgDa-3mFXsASEgmPrV1CArqPgBHgZ5NhZmwpbBoSCY-tXUICuo-AEeBnk2FmbClsIhIJOXcC9gK6j4ARXeI2QpVJEqE",
+      "location": {
+        "latitude": 37.4220603,
+        "longitude": -122.0855703
+      },
+      "travelModes": [
+        "WALK"
+      ]
+    },
+    {
+      "navigationPointToken": "ChIJ_fUKC-61QkARJ2-RxUeFXsASEgmPrV1CArqPgBHgZ5NhZmwpbBoSCY1zuL74uY-AETgjuLlIxPySIhIJfw2mufi5j4ARWj7XLTTVKQ4",
+      "displayName": {
+        "text": "Parking lot",
+        "languageCode": "en"
+      },
+      "location": {
+        "latitude": 37.421327,
+        "longitude": -122.08250559999998
+      },
+      "travelModes": [
+        "DRIVE",
+        "WALK"
+      ],
+      "usages": [
+        "PARKING"
+      ]
+    }
+  ]
+}

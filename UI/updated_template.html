@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!--[head-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DataFrame</title>
+    <style>
+    :root {
+    --table-border: 1px solid rgba(34, 36, 38, 0.1);
+    --border-color: #e9e9e9;
+    --text-color-gray: gray;
+    --button-color: #0A2540;
+    --selected-bg: #e0f0ff;
+    --selected-border: #66b2ff;
+    }
+
+  body {
+    font-family: "Roboto", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    text-rendering: optimizeLegibility;
+}
+
+table.dataTable {
+    border-spacing: 0;
+    font-family: "Roboto", sans-serif;
+    font-size: 13px;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+}
+
+table.dataTable thead th {
+    font-family: "Roboto", sans-serif;
+    font-weight: 600;
+}
+
+table.dataTable tbody td {
+    font-weight: 400;
+}
+
+table.dataTable th,
+table.dataTable td {
+    padding: 3px 6px; /* Zmniejsza wcięcia tekstu. Dostosuj te wartości według uznania */
+    vertical-align: middle;
+}
+
+
+    input,
+    button,
+    select {
+    font: inherit;
+    color: inherit;
+    }
+
+    /* DataTables Wrapper */
+    .dataTables_wrapper {
+    margin-top: 2rem;
+    }
+
+    /* Table Structure */
+    table.dataTable {
+    border: var(--table-border);
+    margin: 0;
+    }
+
+    table.dataTable thead td {
+    border-style: solid;
+    border-color: var(--border-color);
+    border-width: 0 1px 0 0;
+    padding: 0 0 0 0.4rem !important;
+    }
+
+    table.dataTable td {
+    border-left: var(--table-border);
+    font-size: 13px;
+    max-width: 30rem;
+    /*white-space: nowrap;*/
+    /*overflow: hidden;
+    text-overflow: ellipsis;*/
+    word-wrap: break-word;
+    }
+
+    table.dataTable td span {
+    float: right;
+    }
+
+    td.dt-nowrap {
+    white-space: nowrap;
+    }
+
+    /* Header Styling (the column title is a span in DataTables 2, a div in 3) */
+    .dt-column-title {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: break-spaces;
+    }
+
+    /* DataTables 3 adds its own sort arrows (div.dt-column-order) to every
+       header cell - on top of the ColumnControl order button. Hidden so the
+       columns keep their pre-v3 width (8px widget + 4px flex gap per column).
+       Ordering still works: the click/keypress listener is on the header cell
+       itself and ColumnControl's order button remains as the visible control. */
+    table.dataTable .dt-column-order {
+    display: none;
+    }
+
+    /* Input Styling */
+    .dt-input {
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+    }
+
+    /* entries-per-page select: keep it as compact as the toolbar buttons */
+    .dt-length select.dt-input {
+    padding: 0.2rem 0.5rem !important;
+    line-height: 1.2 !important;
+    }
+
+    input.dt-input:not(:placeholder-shown) {
+    background-color: var(--selected-bg) !important;
+    border-color: var(--selected-border) !important;
+    font-weight: bold;
+    }
+
+    input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: auto;
+    appearance: auto;
+    cursor: pointer;
+    }
+
+    /* Info Section */
+    .dt-info {
+    padding: 0;
+    font-size: 13px;
+    color: var(--text-color-gray);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    }
+
+    /* Layout */
+    div.dt-container div.dt-layout-row {
+    margin: 0.5em 0 0 0;
+    }
+
+    /* Buttons */
+    div.dt-buttons {
+    margin-right: 1rem;
+    align-items: center;
+    }
+
+    button.dt-button {
+    padding: 0.2rem 0.5rem !important;
+    }
+
+    .custom_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 3px 4px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: #f7f7f7;
+    cursor: pointer;
+    }
+
+    .custom_btn:hover {
+    background: #e9e9e9;
+    }
+
+    .custom_btn .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+
+    /*[ajax_css*/
+    /* --- AJAX loader (render_ajax) - stripped from render() output ---.
+       Literal colors on purpose: this block is also inlined into
+       render_ajax() fragments, where the page-level :root vars do not exist. */
+    .dt-ajax-btn {
+        background: #0A2540;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 18px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: opacity .15s ease-in-out;
+    }
+    .dt-ajax-btn:hover { opacity: .85; }
+    .dt-ajax-btn:disabled { opacity: .5; cursor: default; }
+    .dt-ajax-status {
+        margin-top: .75rem;
+        font-size: 13px;
+        color: gray;
+    }
+    .dt-ajax-error { color: #b00020; font-weight: 600; }
+    .dt-ajax-spinner {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 2px solid #e9e9e9;
+        border-top-color: #0A2540;
+        border-radius: 50%;
+        animation: dt-ajax-spin .8s linear infinite;
+        vertical-align: -2px;
+        margin-right: 6px;
+    }
+    @keyframes dt-ajax-spin { to { transform: rotate(360deg); } }
+    /* Subtle "data is loading" animation (autoload mode) + table fade-in */
+    .dt-ajax-status.dt-ajax-loading {
+        animation: dt-ajax-pulse 1.2s ease-in-out infinite;
+    }
+    @keyframes dt-ajax-pulse {
+        0%, 100% { opacity: 1; }
+        50%      { opacity: .45; }
+    }
+    .dt-ajax-fadein { animation: dt-ajax-fadein .4s ease; }
+    @keyframes dt-ajax-fadein {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+    .dt-ajax-retry { margin-top: .5rem; }
+    /*ajax_css]*/
+
+    /* Column Control */
+    div.dtcc-title {
+    font-weight: 600;
+    }
+
+    table.dataTable span.dtcc span.dtcc-button-icon {
+    color: var(--button-color);
+    --dt-row-selected-stripe-alpha: 0.99;
+    }
+
+    /* Logo */
+    .dtlogo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: auto;
+    margin: 1em;
+    opacity: 0.5;
+    display: block;
+    z-index: 2;
+    }
+
+    /* Custom Elements */
+    custom.select {
+    color: black;
+    max-width: 15.5em;
+    margin: 1px;
+    }
+
+    /* Allow the shadow pseudo-element to render outside the fixed cell */
+    table.dataTable td.dtfc-fixed-start,
+    table.dataTable th.dtfc-fixed-start,
+    table.dataTable td.dtfc-fixed-left,
+    table.dataTable th.dtfc-fixed-left {
+    overflow: visible !important;
+    }
+
+    #tabcnt {
+    width: fit-content; /* IMPORTANT WHEN #tabcnt table.dataTable width: fit-content ; */
+    max-width: 100%;
+    margin-left: 0;
+    }
+
+    #tabcnt .dt-container {
+    width: 100%;
+    }
+
+    #tabcnt .dt-layout-table {
+    width: 100%;
+    }
+
+    #tabcnt table.dataTable {
+     /* width : fit-content ; problematic?  - y scrollbar is missing */
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    }
+    </style><!--[scripts-->
+    <!-- CSS -->
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/3.1.4/css/dataTables.dataTables.min.css" integrity="sha384-IkYzSBi8dm4Cg6IWFobByqhtleZ+PI1q8HYZXz9QgfRw+9LiJ3uVKcGDIWZFa+0k" crossorigin="anonymous"><!-- Extensions CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/4.1.2/css/buttons.dataTables.min.css" integrity="sha384-DlajTtrz6QWl1tuHlioDLrxOdCLcs/fKhsl1IIKFoarjb+wvu84wtazdfEsNLNpO" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.datatables.net/colreorder/3.1.2/css/colReorder.dataTables.min.css" integrity="sha384-BoHAO1+Cm4MbQ5dK2SooWY0ynsjjABcetMCsLKARvR8c7bESMreZ/j551/hnnK9n" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.datatables.net/columncontrol/2.1.2/css/columnControl.dataTables.min.css" integrity="sha384-6J0Yn5VflAFZlwwk6LE8FtuppORLtNUl3VhRACLvSgnqT8GA0XA2VTIgkIyf/piJ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/6.1.1/css/fixedColumns.dataTables.min.css" integrity="sha384-E6DA5a374pncwNfU7fXSUW8i+e8NpV6O9uLAk46lYM6eMyzIvWogJ4lavgj9UYSN" crossorigin="anonymous">
+    <!-- DataTables core (v3 is dependency free - no jQuery needed) -->
+
+    <script>console.log("Custom Template Loaded")</script>
+    <script src="https://cdn.datatables.net/3.1.4/js/dataTables.min.js" integrity="sha384-Lg8qwUDhp1uuDJinT3SMR9sxQyVjC/2NPPFkbPahEVgqBRrWGI6zfmrgPYTaVgrS" crossorigin="anonymous"></script><!-- Buttons -->
+
+    <script src="https://cdn.datatables.net/buttons/4.1.2/js/dataTables.buttons.min.js" integrity="sha384-6XJm6yvMgGW3Vi8lCMi02aAI35eZ1syl8TQ8UovEVyHxaYv65hcG9XQG3CGMaK52" crossorigin="anonymous"></script>
+    <script src="https://cdn.datatables.net/buttons/4.1.2/js/buttons.html5.min.js" integrity="sha384-fo+TDvjtTcPEonjFXot7gjnBnVBliAxjxO7Et2INICR8O9P0KWV3Cs+Et3KYeVdD" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.datatables.net/colreorder/3.1.2/js/dataTables.colReorder.min.js" integrity="sha384-vgZhOHeQkuIIv58qI5Iv24ohycjWBEMV95ScBiBcI47BWQjWMx7+ikxYvIdh/hUs" crossorigin="anonymous"></script>
+    <script src="https://cdn.datatables.net/columncontrol/2.1.2/js/dataTables.columnControl.min.js" integrity="sha384-w4xGD4Wd38z0wwe63unidRa52DFkhBipcbjO1jHzLA5naorG/T97Xh9ffmEBwlWw" crossorigin="anonymous"></script>
+    <script src="https://cdn.datatables.net/fixedcolumns/6.1.1/js/dataTables.fixedColumns.min.js" integrity="sha384-nRrn6dcIcl6pleyRL0cbKOaJGLyFGtTg6ZHdVaDSrtuQixTkAkpyNhk6yie+hV+d" crossorigin="anonymous"></script>
+
+    <!-- Fixed Header -->
+    <link href="https://cdn.datatables.net/fixedheader/5.1.2/css/fixedHeader.dataTables.min.css" rel="stylesheet">
+    <script src="https://cdn.datatables.net/fixedheader/5.1.2/js/dataTables.fixedHeader.min.js"></script>
+
+    <!-- JSZip for Excel export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    
+    <!-- pdfmake for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    
+    <!-- My Custom JavaScript -->
+    <script>
+        // https://www.w3schools.com/howto/howto_js_filter_table.asp
+        // https://stackoverflow.com/questions/5898656/check-if-an-element-contains-a-class-in-javascript
+        // https://www.reddit.com/r/javascript/comments/a50jte/is_it_best_to_use_var_or_let_in_for_loop/
+        
+        // Global variables to track previous inputs in date filtering
+        var currentOpenNowChecked = false;
+        var regularOpenNowChecked = false;
+        var currentDateEntered = "";
+        var regularDateEntered = "";
+        var selectedTypes = [];
+        var mutationObserved = false;
+
+        window.onload = function(){
+
+            console.log("Custom JavaScript loaded");
+
+            runOnLoad();
+
+            table = new DataTable('#pd_datatab', {
+                retrieve: true,
+            });
+
+            table.on('columns-reordered', function (e, settings, details) {
+                runOnLoad();
+            });
+
+        
+        }
+
+        function runOnLoad(){
+        
+            const targetNodeCheck = document.getElementById('pd_datatab_wrapper');
+            
+            const myTableHeaders = document.querySelector("#pd_datatab > thead > tr");
+            const myTable = document.getElementById("pd_datatab");
+
+            // bold and color title column
+            if (myTableHeaders.innerHTML.indexOf('Title') !== -1)
+            {
+                const titleIndex = getIndexFromHeader("Title");
+
+                // start at data rows
+                for (let i = 1, row; row = myTable.rows[i]; i++) {
+
+                    if (!row.cells[titleIndex].querySelector('.titleStyle'))
+                    {
+                        let rowTitleHTML = row.cells[titleIndex].innerHTML;
+                        row.cells[titleIndex].innerHTML = '<div class="titleStyle">' + rowTitleHTML + '</div>';
+                    }
+                }
+            }
+
+            // add stars to rating column
+            if (myTableHeaders.innerHTML.indexOf('Overall Rating') !== -1)
+            {
+                const ratingIndex = getIndexFromHeader("Overall Rating");
+            
+                for (let i = 1, row; row = myTable.rows[i]; i++) {
+
+                    if (row.cells[ratingIndex].querySelector('.centeredDiv'))
+                    {
+                        continue;
+                    }
+
+                    let rowRatingHTML = row.cells[ratingIndex].innerHTML;
+                    // Source - https://stackoverflow.com/a/46012025
+                    // Posted by Damaged Organic, modified by community. See post 'Timeline' for change history
+                    // Retrieved 2026-11-27, License - CC BY-SA 3.0
+                    
+                    const starRatingRegex = /^[1-5].[0-9]{2}?$/;  // Match #.## (where first num is from 1 to 5)
+                    if (starRatingRegex.test(rowRatingHTML))    // if valid star rating number
+                    {
+                        let ratingParts = rowRatingHTML.split(".");
+                        let startDiv = '<div class="centeredDiv">';
+                        let endDiv = '</div>';
+                        let fullStar = '<span class="fa fa-star gold"></span>';     // https://www.w3schools.com/howto/howto_css_star_rating.asp
+                        let starDecimalPercentage = 100 - parseInt(ratingParts[1]);
+
+                        if (ratingParts[1] == '00')
+                        {
+                            row.cells[ratingIndex].innerHTML = startDiv + fullStar.repeat(parseInt(ratingParts[0])) + '<br>' + rowRatingHTML + endDiv;     /* https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/repeat and https://css-tricks.com/clipping-masking-css/ */    
+                        }
+                        else
+                        {
+                            row.cells[ratingIndex].innerHTML = startDiv + fullStar.repeat(parseInt(ratingParts[0])) + `<span class="fa fa-star gold" style="clip-path: inset(0 ${starDecimalPercentage.toString()}% 0 0);"></span>` + '<br>' + rowRatingHTML + endDiv;     /* https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/repeat and https://css-tricks.com/clipping-masking-css/ */
+                        }
+                    }
+                }
+            }
+
+            // center the rating count column
+            if (myTableHeaders.innerHTML.indexOf('Rating Count') !== -1)
+            {
+                const ratingCountIndex = getIndexFromHeader("Rating Count");
+                
+                for (let i = 1, row; row = myTable.rows[i]; i++) {
+                    if (row.cells[ratingCountIndex].querySelector('.centeredDiv'))
+                    {
+                        continue;
+                    }
+
+                    let rowRatingCountHTML = row.cells[ratingCountIndex].innerHTML;
+                    row.cells[ratingCountIndex].innerHTML = '<div class="centeredDiv">' + rowRatingCountHTML + '</div>';
+                }
+            }
+
+            // add flag icons to timezone column
+            if (myTableHeaders.innerHTML.indexOf('Time Zone') !== -1)
+            {
+                const timeZoneIndex = getIndexFromHeader("Time Zone");
+                let endDiv = '</p></div>'
+                
+                for (let i = 1, row; row = myTable.rows[i]; i++) {
+
+                    if (row.cells[timeZoneIndex].querySelector('.centeredDiv'))
+                    {
+                        continue;
+                    }
+                    let rowTimeZoneHTML = row.cells[timeZoneIndex].innerHTML;
+                    let indexOfFlagIcon = tz_identifier_array.indexOf(rowTimeZoneHTML);
+                    let countryCode = country_code_array[indexOfFlagIcon];
+                    let flagImgToinsert = '<div class="centeredDiv"><img src="https://purecatamphetamine.github.io/country-flag-icons/3x2/' + countryCode + '.svg" style="width: 25px; margin-right:5px; display:inline;"/><p style="margin-top: 5px;">';
+
+                    row.cells[timeZoneIndex].innerHTML = flagImgToinsert + rowTimeZoneHTML + endDiv;
+                }
+            }
+            
+             // Stylize the Status column
+            if (myTableHeaders.innerHTML.indexOf('Status') !== -1)
+            {
+                const statusIndex = getIndexFromHeader("Status");
+                
+                const statusMap = new Map([
+                    ['Operational', 'Operational'],
+                    ['Closed Temporarily', 'Closed'],
+                    ['Closed Permanently', 'Closed'],
+                    ['Opening in the Future', 'Future'],
+                    ['Unspecified', 'Unspecified']
+                    ]);
+
+                for (let i = 1, row; row = myTable.rows[i]; i++) {
+
+                    if (row.cells[statusIndex].querySelector('.centeredDiv'))
+                    {
+                        continue;
+                    }
+
+                    let rowStatusHTML = row.cells[statusIndex].innerHTML;
+
+                    if (rowStatusHTML == ''|| rowStatusHTML == null)
+                    {
+                        rowStatusHTML = 'Unspecified';
+                    }
+
+                    let statusMapCSS = statusMap.get(rowStatusHTML);
+                    row.cells[statusIndex].innerHTML = '<div class="centeredDiv">' + `<div class="statusStyle ${statusMapCSS}">` + '<span class="fa fa-circle"></span>' + rowStatusHTML + '</div></div>';
+                }
+            }
+
+
+            // convert URL to links
+            if (myTableHeaders.innerHTML.indexOf('URL') !== -1)
+            {
+                const URLIndex = getIndexFromHeader("URL");
+                let endDiv = '</a></div>';
+                
+                for (let i = 1, row; row = myTable.rows[i]; i++) {
+                    if (row.cells[URLIndex].querySelector('a'))
+                    {
+                        continue;
+                    }
+
+                    let rowURLHTML = row.cells[URLIndex].innerHTML;
+                    let URLStart = '<div><a href="' + rowURLHTML + '" target="_blank">';
+
+                    row.cells[URLIndex].innerHTML = URLStart + rowURLHTML + endDiv;
+                }
+            }
+
+            // convert Types to tags
+            if (myTableHeaders.innerHTML.indexOf('Types') !== -1)
+            {
+                const typeIndex = getIndexFromHeader("Types");
+                
+                for (let i = 1, row; row = myTable.rows[i]; i++) {
+
+                    if (row.cells[typeIndex].querySelector('.tag'))
+                    {
+                        continue;
+                    }
+
+                    let rowTypeHTML = row.cells[typeIndex].innerHTML.replace(/ /g, '');
+                    let rowTypeArray = rowTypeHTML.split(',').map(t => t.trim());
+
+                    rowTypesToTags = '';
+                    // https://stackoverflow.com/questions/51766879/display-javascript-array-in-div
+                    rowTypeArray.forEach(function(item) {
+                        rowTypesToTags += '<div class="tag">' + item + '</div>';
+                    });
+                    row.cells[typeIndex].innerHTML = rowTypesToTags;
+                }
+            }
+
+            // convert true/false to checkmark/x
+
+            greenCheckMarkSVG = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="40" height="40" viewBox="0 0 40 40" xml:space="preserve"><g style="stroke: none; stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;" transform="translate(1.4065934065934016 1.4065934065934016) scale(.3 .3)"><path d="M 85 90 H 5 c -2.761 0 -5 -2.238 -5 -5 V 5 c 0 -2.761 2.239 -5 5 -5 h 80 c 2.762 0 5 2.239 5 5 v 80 C 90 87.762 87.762 90 85 90 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #6BE28E; fill-rule: nonzero; opacity: 1;" transform=" matrix(1 0 0 1 0 0) " stroke-linecap="round"/><path d="M 38.269 64.615 c -1.28 0 -2.559 -0.488 -3.536 -1.465 L 18.964 47.383 c -1.953 -1.953 -1.953 -5.119 0 -7.071 c 1.953 -1.952 5.118 -1.952 7.071 0 l 12.233 12.232 l 25.696 -25.695 c 1.951 -1.952 5.119 -1.952 7.07 0 c 1.953 1.953 1.953 5.119 0 7.071 L 41.804 63.15 C 40.828 64.127 39.548 64.615 38.269 64.615 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #c8ffd8; fill-rule: nonzero; opacity: 1;" transform=" matrix(1 0 0 1 0 0) " stroke-linecap="round"/></g></svg>';  // https://www.iconpacks.net/free-icon/check-symbol-4816.html
+            redXSVG = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="40" height="40" viewBox="0 0 40 40" xml:space="preserve"><g style="stroke: none; stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;" transform="translate(1.4065934065934016 1.4065934065934016) scale(.3 .3)"><path d="M 85 90 H 5 c -2.761 0 -5 -2.238 -5 -5 V 5 c 0 -2.761 2.239 -5 5 -5 h 80 c 2.762 0 5 2.239 5 5 v 80 C 90 87.762 87.762 90 85 90 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #FF4F4F; fill-rule: nonzero; opacity: 1;" transform=" matrix(1 0 0 1 0 0) " stroke-linecap="round"/><path d="M 25.914 69.086 c -1.28 0 -2.559 -0.488 -3.536 -1.465 c -1.953 -1.952 -1.953 -5.118 0 -7.07 l 38.172 -38.172 c 1.951 -1.952 5.119 -1.952 7.07 0 c 1.953 1.953 1.953 5.119 0 7.071 L 29.45 67.621 C 28.473 68.598 27.194 69.086 25.914 69.086 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #ffcaca; fill-rule: nonzero; opacity: 1;" transform=" matrix(1 0 0 1 0 0) " stroke-linecap="round"/><path d="M 64.086 69.086 c -1.279 0 -2.56 -0.488 -3.535 -1.465 L 22.378 29.45 c -1.953 -1.953 -1.953 -5.119 0 -7.071 c 1.953 -1.952 5.118 -1.952 7.071 0 l 38.171 38.172 c 1.953 1.952 1.953 5.118 0 7.07 C 66.646 68.598 65.365 69.086 64.086 69.086 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #ffcaca; fill-rule: nonzero; opacity: 1;" transform=" matrix(1 0 0 1 0 0) " stroke-linecap="round"/></g></svg>';  // https://www.iconpacks.net/free-icon/close-cancel-10393.html
+
+            trueFalseIconMap = new Map();
+            trueFalseIconMap.set('true', greenCheckMarkSVG);
+            trueFalseIconMap.set('false', redXSVG);
+
+            const startCenteredDiv = '<div class="centeredDiv">';
+            const endDiv = '</div>';
+            
+            // start at data rows
+            for (let i = 1, row; row = myTable.rows[i]; i++) {
+                for (var j = 0, col; col = row.cells[j]; j++) {
+                    if ((col.innerHTML == 'true' || col.innerHTML == 'false') && !col.querySelector('.centeredDiv'))
+                    {
+                        col.innerHTML = startCenteredDiv + trueFalseIconMap.get(col.innerHTML) + endDiv;
+                    }
+                }
+            }
+
+            // Create observer to track changes in DOM
+            const targetNode = document.getElementById('pd_datatab_wrapper');
+            const config = { attributes: true, childList: true, subtree: true, characterData: true };
+
+            // Callback function to execute when mutations are observed
+            const callback = (mutationList, observer) => {  // https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver
+                for (const mutation of mutationList) {
+
+                    for(let node of mutation.addedNodes) {
+
+                        // if change is HTML and it contains dtcc-dropdown class
+                        if(node instanceof HTMLElement && node.classList.contains("dtcc-dropdown")) {
+
+                            node.style.width = "fit-content";
+
+                            // Select dropdown element and see which one it is (current or regular) and run appropriate function
+                            const dropdownFilter = node.querySelector('.dtcc-dropdown-liner');
+                            if (dropdownFilter != null)
+                            {
+                                // if current hours
+                                if (dropdownFilter.innerHTML.indexOf("Current Hours") !== -1)
+                                {
+                                    replaceHTML(dropdownFilter, "current");
+                                }
+
+                                // if regular hours
+                                else if (dropdownFilter.innerHTML.indexOf("Regular Hours") !== -1)
+                                {
+                                    replaceHTML(dropdownFilter, "regular");
+                                }
+
+                                // if Types
+                                else if (dropdownFilter.innerHTML.indexOf("Types") !== -1)
+                                {
+                                    addTypesButtons();
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            if (!mutationObserved)
+            {
+                const observer = new MutationObserver(callback);
+                observer.observe(targetNode, config);
+                mutationObserved = true;
+            }
+        };
+
+        // If dropdown is Types, populate custom HTML, set global array, and then run filtering based on global array
+        function addTypesButtons(){
+            const myTable = document.getElementById("pd_datatab");
+            const typesIndex = getIndexFromHeader("Types");
+            let fullTypesArray = [];
+
+            for (let i = 1, row; row = myTable.rows[i]; i++) {
+                let rowTypeArray = Array.from(row.cells[typesIndex].querySelectorAll(".tag")).map(x => x.innerHTML);    // https://stackoverflow.com/questions/38774726/document-queryselectorall-get-innertext-of-all-selected-elements-at-once-pure-ja
+                
+                if (rowTypeArray.length > 0)
+                {
+                    // fullTypesArray = fullTypesArray.concat(rowTypeArray);
+                    fullTypesArray = fullTypesArray.concat(rowTypeArray);
+                }
+            }
+
+            // sort and convert array to unique types
+            let uniqueTypesArray = new Set(fullTypesArray.sort());
+
+            // Once loaded
+            waitForElm('.dtcc-list').then(() => {
+
+                // replace HTML
+                const dropdownContent = document.querySelector("div.dtcc-list");
+                let typesDropdownHTML = '<div class="types-container" style="max-height: 400px; overflow-y: auto;">';
+                typesDropdownHTML += '<div class="dtcc-list-controls"><button class="dtcc-list-selectAll" type="button">Select All<span></span></button><button class="dtcc-list-selectNone" type="button">Deselect All<span></span></button></div>';
+
+                const checkmarkSVG = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>';
+
+                uniqueTypesArray.forEach(type => {
+                    if(type) { 
+
+                        const isActive = selectedTypes.includes(type);
+                        let activeClass = '';
+                        let checkmarkState = '';
+
+                        // if in "selected" global array, set initial state to active class and checkmark
+                        if (isActive)
+                        {
+                            activeClass = 'dtcc-button_active';
+                            checkmarkState = checkmarkSVG;
+                        }
+
+                        // add buttons
+                        typesDropdownHTML += `
+                            <div class="dtcc-list-buttons" style="display:block;">
+                                <button class="dtcc-button ${activeClass}" type="button" aria-label="${type}" value="${type}">
+                                    <span class="dtcc-button-icon"></span>
+                                    <span class="dtcc-button-text">${type}</span>
+                                    <span class="dtcc-button-state">${checkmarkState}</span>
+                                    <span class="dtcc-button-extra"></span>
+                                </button>
+                            </div>`;
+                    }
+                });
+                
+                typesDropdownHTML += '</div>';
+                dropdownContent.innerHTML = typesDropdownHTML;
+
+                // add event listeners for each button
+                const buttonsInDropdown = document.querySelectorAll('.dtcc-list-buttons > .dtcc-button');
+                buttonsInDropdown.forEach(btn => {
+                    btn.addEventListener("click", function()
+                    {
+                        const stateSpan = this.querySelector('.dtcc-button-state');
+                        this.classList.toggle('dtcc-button_active');
+                        const typeItem = this.getAttribute('aria-label');
+                        
+                        if (this.classList.contains('dtcc-button_active')) 
+                        {
+                            // if not already in global list, add to global list
+                            if (!selectedTypes.includes(typeItem)) 
+                            {
+                                selectedTypes.push(typeItem);
+                            }
+
+                            // if not already have checkmark, add checkmark
+                            if (!stateSpan.innerHTML.includes('svg')) 
+                            {
+                                stateSpan.innerHTML = checkmarkSVG;
+                            }
+                        } 
+
+                        // if not active/checkmarked, remove from global array
+                        else 
+                        {
+                            let indexFromGlobal = selectedTypes.indexOf(typeItem);  // https://stackoverflow.com/questions/5767325/how-can-i-remove-a-specific-item-from-an-array-in-javascript
+                            if (indexFromGlobal > -1) { 
+                                selectedTypes.splice(indexFromGlobal, 1);
+                            }
+
+                            stateSpan.innerHTML = '';
+                        }
+
+                        applyTagFilter(selectedTypes, typesIndex);
+                    });
+                });
+
+                const selectAllBtn = document.querySelector('.dtcc-list-selectAll'); 
+                const deselectAllBtn = document.querySelector('.dtcc-list-selectNone');
+
+                if (selectAllBtn) {
+                    selectAllBtn.addEventListener("click", function() {
+                        
+                        // set global array as all types
+                        selectedTypes = [...uniqueTypesArray];  // https://www.geeksforgeeks.org/javascript/how-to-convert-set-to-array-in-javascript/
+
+                        // update buttons with active class and checkmark
+                        const buttonsInDropdown = document.querySelectorAll('.dtcc-list-buttons > .dtcc-button');
+                        buttonsInDropdown.forEach(btn => {
+                            btn.classList.add('dtcc-button_active');
+                            btn.querySelector('.dtcc-button-state').innerHTML = checkmarkSVG;
+                        });
+
+                        applyTagFilter(selectedTypes, typesIndex);
+                    });
+                }
+
+                if (deselectAllBtn) {
+                    deselectAllBtn.addEventListener("click", function() {
+                        // clear global array
+                        selectedTypes = [];
+
+                        // update buttons with no active class and no checkmark
+                        const buttonsInDropdown = document.querySelectorAll('.dtcc-list-buttons > .dtcc-button');
+                        buttonsInDropdown.forEach(btn => {
+                            btn.classList.remove('dtcc-button_active');
+                            btn.querySelector('.dtcc-button-state').innerHTML = '';
+                        });
+
+                        applyTagFilter(selectedTypes, typesIndex);
+                    });
+                }
+            });
+        }
+
+        // run filtering based on global array
+        function applyTagFilter(selectedTags, columnIndex) {
+            const myTableBody = document.querySelector("#pd_datatab > tbody");
+            
+            // If no tags are selected, show everything (and set filter icon)
+            if (selectedTags.length === 0) {
+                for (let i = 0, row; row = myTableBody.rows[i]; i++) {
+                    row.style.display = "";
+                }
+                HTMLIconFiltered(columnIndex+1, false);
+                return;
+            }
+            
+            // Loop through rows and check if any selected tag exists within the cell for Type col
+            for (let i = 0, row; row = myTableBody.rows[i]; i++) {
+
+                let rowTags = Array.from(row.cells[columnIndex].querySelectorAll(".tag")).map(x => x.innerHTML);
+                
+                // check if there is any intersection between selectedTags and rowTags
+                let isMatch = selectedTags.some(tag => rowTags.includes(tag));      // https://stackoverflow.com/questions/37428338/check-if-a-string-contains-any-element-of-an-array-in-javascript
+                
+                if (isMatch)
+                {
+                    row.style.display = "";
+                }
+                else
+                {
+                    row.style.display = "none";
+                }
+            }
+            HTMLIconFiltered(columnIndex+1, true);
+        }
+
+        // For hours, replace HTML of dropdown and add event listeners
+        function replaceHTML(someElement, currentOrRegular) {
+
+            const someHTML = '<div style="padding: 10px;"><div><input type="checkbox" id="openNow" name="Open Now" unchecked /><label for="openNow">Open Now</label></div><br><br><label for="openOn">Open On:<br></label><input type="text" id="openOn" name="openOn" style="width: 170px;"/><br><br><div class="alignRight"><input type="button" id="applyButton" class="" value="Apply Date Selection" /></div></div>';  //https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox //https://stackoverflow.com/questions/3304014/how-to-interpolate-variables-in-strings-in-javascript-without-concatenation
+            
+            waitForElm('.dtcc-list').then((elm) => {
+
+                // replace HTML
+                const dropdownContent = someElement.querySelector("div.dtcc-list");
+                dropdownContent.innerHTML = someHTML;
+                
+                // create DataTables DateTime extension picker
+                DataTable.DateTime.use(luxon);                                                      // https://datatables.net/ref/datetime/api/DateTime.use()
+                let dt = new DataTable.DateTime(document.querySelectorAll('[id="openOn"]'), {       // https://stackoverflow.com/questions/2694640/find-an-element-in-dom-based-on-an-attribute-value#16775485
+                    format: 'ccc M/d/yyyy, hh:mm a',                                                // https://datatables.net/examples/datetime/initialisation/datetime.html
+                    alwaysVisible: true,                                                            // https://datatables.net/examples/datetime/initialisation/alwaysVisible.html
+                    buttons: {                                                                      // https://datatables.net/examples/datetime/initialisation/buttons.html
+                        clear: true,
+                        today: true
+                    }
+                });
+
+                const chkbox = document.getElementById("openNow");
+
+                chkbox.addEventListener("change", (event) => {          // https://stackoverflow.com/questions/6358673/javascript-checkbox-onchange
+                    
+                    // if checkbox is checked
+                    if (event.currentTarget.checked) 
+                    {
+                        dt.val(null);
+                        setGlobalVar(currentOrRegular, "");
+
+                        setNowAndFilter(currentOrRegular);
+                    } 
+                    // if unchecked
+                    else 
+                    {
+                        unfilterTable(currentOrRegular);
+                    }
+                });
+                
+                // When Apply button is clicked
+                document.getElementById("applyButton").addEventListener("click", () => {
+
+                    const inputElement = document.getElementById("openOn");
+
+                    // if DataTables datetime val is not null (has val)
+                    if (dt.val() != null)
+                    {
+                        chkbox.checked = false;
+                        setGlobalVar(currentOrRegular, false);
+
+                        inputElement.value = dt.valFormat('ccc M/d/yyyy, hh:mm a');
+                        setDateAndFilter(currentOrRegular);
+                    }
+                    
+                    // if DataTables datetime val is null and checkbox is not checked
+                    else if (chkbox.checked == false)
+                    {   
+                        inputElement.value = "";
+                        unfilterTable(currentOrRegular);
+                    }
+                });
+
+                // Spawn elements with previously populated values from global values
+                if (currentOrRegular == "current")
+                {
+                    // if previous checkbox exists
+                    if (currentOpenNowChecked)
+                    {
+                        chkbox.checked = true;
+                    }
+                    // if previous date entry exists
+                    if (currentDateEntered != "")
+                    {
+                        dt.val(currentDateEntered);
+                    }
+                }
+
+                else
+                {
+                    if (regularOpenNowChecked)
+                    {
+                        chkbox.checked = true;
+                    }
+                    if (regularDateEntered != "")
+                    {
+                        dt.val(currentDateEntered);
+                    }
+                }
+            });
+        }
+
+        // To set the filter icon based on if the data is filtered or not
+        function HTMLIconFiltered(eitherCurrentOrRegular, filtered)
+        {
+            const filteredSVG = '<svg id="funnel_menu_a" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-3 -3 30 30" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-funnel-icon lucide-funnel"><rect x="-4" y="-4" width="32" height="32" fill="#0B57D0"></rect><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"></path></svg>'
+            const unfilteredSVG = '<svg xmlns="http://www.w3.org/2000/svg" id="funnel_menu_p" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-filter-icon lucide-list-filter"> <path d="M2 5h20"></path><path d="M6 12h12"></path><path d="M9 19h6"></path></svg>'
+            
+            if (typeof eitherCurrentOrRegular == 'string')
+            {
+                targetInHeaderIndex = getIndexFromHeader((capitalizeFirstLetter(eitherCurrentOrRegular) + " Hours")) + 1;   // nth-child indices are 1-based. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:nth-child#parameters
+            }
+
+            // else use as index
+            else
+            {
+                targetInHeaderIndex = eitherCurrentOrRegular;
+            }
+
+            const mySpanElement = document.querySelector(".dataTable > thead > tr > :nth-child(" + targetInHeaderIndex + ") > div.dt-column-header > span.dtcc > button.dtcc-button_dropdown > span.dtcc-button-icon");
+
+            if (filtered)
+            {
+                mySpanElement.innerHTML = filteredSVG;
+            }
+            else
+            {
+                mySpanElement.innerHTML = unfilteredSVG;
+            }
+        }
+
+        // "Now" checkbox is checked function
+        function setNowAndFilter(eitherCurrentOrRegular){
+            
+            setGlobalVar(eitherCurrentOrRegular, true);
+            HTMLIconFiltered(eitherCurrentOrRegular, true);
+
+            // create today's date and filter table
+            const currentDate = luxon.DateTime.now();
+            filterTable(currentDate, capitalizeFirstLetter(eitherCurrentOrRegular) + " Hours");
+        }
+
+        // Date entered and clicked Apply button function
+        function setDateAndFilter(eitherCurrentOrRegular)
+        {
+            let inputElementValue = document.getElementById("openOn").value;
+
+            if (inputElementValue != "")
+            {
+                HTMLIconFiltered(eitherCurrentOrRegular, true);
+                setGlobalVar(eitherCurrentOrRegular, inputElementValue);
+                filterTable(inputElementValue, capitalizeFirstLetter(eitherCurrentOrRegular) + " Hours");
+            }
+
+            else
+            {   
+                setGlobalVar(eitherCurrentOrRegular, "");
+                unfilterTable(eitherCurrentOrRegular);
+            }
+        }
+
+        // set global variable for remembering if dropdown is unloaded
+        function setGlobalVar(eitherCurrentOrRegular, value)
+        {
+            // if value is not a string (else, a bool), it is a true/false for checkmark
+            if (typeof value != "string")
+            {
+                if (eitherCurrentOrRegular == "current")
+                {
+                    currentOpenNowChecked = value;
+                }
+                else
+                {
+                    regularOpenNowChecked = value;
+                }    
+            }
+
+            // if value is a string (date), then it is for date entry
+            else
+            {
+                if (eitherCurrentOrRegular == "current")
+                {
+                    currentDateEntered = value;
+                }
+                else
+                {
+                    regularDateEntered = value;
+                }
+            }
+        }
+
+        // unfilter table by setting global variables and unhiding table rows
+        function unfilterTable(eitherCurrentOrRegular)
+        {
+            HTMLIconFiltered(eitherCurrentOrRegular, false);
+
+            setGlobalVar(eitherCurrentOrRegular, "");
+            setGlobalVar(eitherCurrentOrRegular, false);
+
+            // unhide any hidden rows in the table
+            const myTableBody = document.querySelector("#pd_datatab > tbody")
+            for (let i = 0, row; row = myTableBody.rows[i]; i++) 
+            {
+                row.style.display = "";
+            }
+        }
+
+        // do date comparison using input date, and filter table
+        function filterTable(someLuxonDate, someHeader)
+        {
+            const now = luxon.DateTime.local();
+            const userTimeZone = now.zoneName; 
+
+            // if someLuxonDate is not a Luxon date (and is string instead)
+            if (typeof someLuxonDate != "object")
+            {
+                someLuxonDate = convertToDateTime(someLuxonDate, userTimeZone, "ccc M/d/yyyy, hh:mm a");
+            }
+            
+            // if someLuxonDate is an object, but not a luxon object (is a DataTables DateTime object)
+            if (!someLuxonDate.isLuxonDateTime)
+            {
+                someLuxonDate = convertFromDataTablesDateTime(someLuxonDate.val());
+            }
+
+            // Get indices and set table
+            const timeZoneIndex = getIndexFromHeader("Time Zone")
+            const columnIndex = getIndexFromHeader(someHeader)
+            const myTableBody = document.querySelector("#pd_datatab > tbody")
+
+            for (let i = 0, row; row = myTableBody.rows[i]; i++) {
+
+                let keepRow = false;
+
+                // for each row in HTML list of operating days, get full operating hours mapping
+                let operatingHoursFull = new Map(row.cells[columnIndex].innerHTML.replaceAll(/: /g, "|").split("<br>").map(entry => entry.split("|")));       //https://stackoverflow.com/questions/57348031/how-to-turn-a-string-onto-a-map
+
+                // get day of week row for current day of week
+                let operatingHoursForDay = operatingHoursFull.get(someLuxonDate.toFormat('cccc'));
+
+                if (operatingHoursForDay && operatingHoursForDay != "Closed" && operatingHoursForDay.includes("to"))
+                {
+                    // split hours into open and close times and fix
+                    let hoursSplit = operatingHoursForDay.split(' to ');
+                    fixTimes(hoursSplit);
+
+                    const rowTimeZone = row.cells[timeZoneIndex].querySelector("p").innerHTML;
+
+                    // get open/close in luxon 24hr format
+                    const hourOpen = convertToDateTime(hoursSplit[0].replace(/([AP])/," $1"), rowTimeZone);
+                    const hourClose = convertToDateTime(hoursSplit[1].replace(/([AP])/," $1"), rowTimeZone);
+
+                    // if time is between open time and close time, keep the row
+                    if (someLuxonDate.toUTC().toFormat("T") >= hourOpen.toUTC().toFormat("T") && someLuxonDate.toUTC().toFormat("T") < hourClose.toUTC().toFormat("T"))
+                    {
+                        keepRow = true;
+                    }
+                }
+                
+                if (keepRow)
+                {
+                    row.style.display = "";
+                }
+                else
+                {
+                    row.style.display = "none";
+                }
+            }
+        }
+
+        function waitForElm(selector) {         // https://stackoverflow.com/questions/5525071/how-to-wait-until-an-element-exists
+            return new Promise(resolve => {
+                if (document.querySelector(selector)) {
+                    return resolve(document.querySelector(selector));
+                }
+
+                const observer = new MutationObserver(mutations => {
+                    if (document.querySelector(selector)) {
+                        observer.disconnect();
+                        resolve(document.querySelector(selector));
+                    }
+                });
+
+                // If you get "parameter 1 is not of type 'Node'" error, see https://stackoverflow.com/a/77855838/492336
+                observer.observe(document.body, {
+                    childList: true,
+                    subtree: true
+                });
+            });
+        }
+
+        function getIndexFromHeader(someText) {
+            const myTable = document.getElementById("pd_datatab");
+
+            for (let j = 0, col; col = myTable.rows[0].cells[j]; j++) {
+                if (col.innerHTML.indexOf(someText) !== -1)
+                {
+                    return j;
+                }
+            }  
+        }
+
+        // if start time doesn't have AM/PM and end time does, add to start time
+        function fixTimes(startEndTimeList){
+            if (startEndTimeList.length == 2)
+                {
+                    var regTime = new RegExp(/[AP]M$/);            // https://stackoverflow.com/questions/38151515/regex-to-match-mm-dd-yyyy-hhmmss-am-or-pm
+                    
+                    // if first does not end in AM/PM and 2nd one does
+                    if (!regTime.test(startEndTimeList[0]) && regTime.test(startEndTimeList[1]))
+                        {
+                            // Add AM/PM to first one
+                            const toAdd = startEndTimeList[1].match(regTime);
+                            startEndTimeList[0] = startEndTimeList[0] + toAdd;
+                        }
+                    }
+                }
+
+        // convert to luxon datetime depending on arguments
+        function convertToDateTime(timeString, localeString, timeFormat) {      // https://www.geeksforgeeks.org/javascript/javascript-program-to-convert-string-to-24-hour-time-format/        // https://moment.github.io/luxon/#/formatting
+            if (timeFormat)
+            {
+                if (localeString)
+                {
+                    return luxon.DateTime.fromFormat(timeString, timeFormat, { zone: localeString });    
+                }
+                else
+                {
+                    return luxon.DateTime.fromFormat(timeString, timeFormat);    
+                }
+            }
+            else
+            {
+                if (localeString)
+                {
+                    return luxon.DateTime.fromFormat(timeString, "h:mm a", { zone: localeString });
+                }
+                else
+                {
+                    return luxon.DateTime.fromFormat(timeString, "h:mm a");
+
+                }
+            }
+        }
+
+        // convert from JSDate to luxon datetime (datatables datetime val() returns JavaScript Date type)
+        function convertFromDataTablesDateTime(someJSDate)
+        {
+            return luxon.DateTime.fromJSDate(someJSDate);   // https://datatables.net/ref/datetime/api/val()
+        }
+
+        function capitalizeFirstLetter(val) {               //  https://stackoverflow.com/questions/1026069/how-do-i-make-the-first-letter-of-a-string-uppercase-in-javascript
+            return String(val).charAt(0).toUpperCase() + String(val).slice(1);
+        }
+    </script>
+    
+    <!-- Font from Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <!-- My Custom CSS -->
+    <style>
+        body {
+            color: #3f4855;
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-variation-settings:
+                "wdth" 100;
+            /*color: #3f4855;*/ 
+        }
+
+        #tabcnt > p {
+            color: #11a1da;
+            /*color: #25aa5a;*/
+            font-size: calc(16px + .2vh + .2vw);
+        }
+
+        #pd_datatab_wrapper > div.dt-layout-row.dt-layout-table > div > div > div.dt-scroll-head > div{
+            color: #576C78;
+            /*color: #25aa5a;*/
+            background-color: #f4fbfc;
+        }
+
+        table.dataTable thead tr>.dtfc-fixed-start {
+            background-color: #f4fbfc;
+        }
+
+        .alignRight{
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .centeredDiv{
+            text-align: center;
+        }
+
+        a{
+            color: #58a6ff;
+        }
+
+        table.dataTable td {
+            max-width: 20rem;
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
+        }
+
+        .gold {
+            color: orange;
+            float: none !important;
+        }
+
+        .titleStyle {
+            font-weight: bold;
+            color: #11a1da;
+            font-size: medium;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: .3rem;
+            margin: .1rem; 
+            border-radius: .6rem;
+            color: white;
+            background-color: #7ccbef;
+        }
+
+        .statusStyle {
+            padding: .3rem .6rem .3rem .3rem;
+            border-radius: .5rem;
+            border: 1px solid lightgray;
+            text-align: center;
+            width: fit-content;
+            display: inline-block;
+        }
+
+        .statusStyle > span {
+            display: inline;
+            float: none !important;
+            margin: .3rem;
+        }
+
+        .Operational > span {
+            color: #6BE28E;
+        }
+
+        .Closed > span {
+            color: #FF4F4F;
+        }
+
+        .Future > span {
+            color: #7ccbef;
+        }
+
+        .Unspecified > span {
+            color: lightgray;
+        }
+
+        div.dt-scroll-head > div > table {
+            border-bottom: none;
+        }
+
+        div.dt-scroll-head > div > table > thead > tr > td  {
+            border-bottom: .5px solid lightgray;
+        }
+
+        #pd_datatab_wrapper > div.dtcc-dropdown > div > div.dtcc-title {
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+    </style>
+
+    <!-- Flags -->
+    <link href="https://emoji-css.afeld.me/emoji.css" rel="stylesheet">
+    
+    <!-- CSV of https://en.wikipedia.org/wiki/List_of_tz_database_time_zones converted using https://sinestools.univie.ac.at/excel2js.htm, only using first country code listed -->
+    <script>
+        var tz_identifier_array = ['Pacific/Niue', 'Pacific/Pago_Pago', 'US/Samoa', 'Pacific/Samoa', 'Pacific/Midway', 'Pacific/Honolulu', 'US/Hawaii', 'Pacific/Johnston', 'Pacific/Rarotonga', 'Pacific/Tahiti', 'America/Adak', 'US/Aleutian', 'America/Atka', 'Pacific/Marquesas', 'Pacific/Gambier', 'America/Anchorage', 'US/Alaska', 'America/Juneau', 'America/Metlakatla', 'America/Nome', 'America/Sitka', 'America/Yakutat', 'Pacific/Pitcairn', 'America/Los_Angeles', 'US/Pacific', 'America/Tijuana', 'Mexico/BajaNorte', 'America/Ensenada', 'America/Santa_Isabel', 'America/Dawson_Creek', 'America/Dawson', 'America/Fort_Nelson', 'America/Hermosillo', 'America/Mazatlan', 'Mexico/BajaSur', 'America/Phoenix', 'US/Arizona', 'America/Creston', 'America/Vancouver', 'Canada/Pacific', 'America/Whitehorse', 'Canada/Yukon', 'America/Boise', 'America/Cambridge_Bay', 'America/Ciudad_Juarez', 'America/Denver', 'Navajo', 'US/Mountain', 'America/Shiprock', 'America/Bahia_Banderas', 'America/Belize', 'America/Chihuahua', 'America/Costa_Rica', 'America/Edmonton', 'Canada/Mountain', 'America/Yellowknife', 'America/El_Salvador', 'Pacific/Galapagos', 'America/Guatemala', 'America/Inuvik', 'America/Managua', 'America/Merida', 'America/Mexico_City', 'Mexico/General', 'America/Monterrey', 'America/Regina', 'Canada/Saskatchewan', 'America/Swift_Current', 'America/Tegucigalpa', 'America/North_Dakota/Beulah', 'America/North_Dakota/Center', 'America/Chicago', 'US/Central', 'Pacific/Easter', 'Chile/EasterIsland', 'America/Indiana/Knox', 'US/Indiana-Starke', 'America/Knox_IN', 'America/Matamoros', 'America/Menominee', 'America/North_Dakota/New_Salem', 'America/Ojinaga', 'America/Rankin_Inlet', 'America/Resolute', 'America/Indiana/Tell_City', 'America/Bogota', 'America/Cancun', 'America/Eirunepe', 'America/Guayaquil', 'America/Jamaica', 'Jamaica', 'America/Lima', 'America/Panama', 'America/Atikokan', 'America/Cayman', 'America/Coral_Harbour', 'America/Rio_Branco', 'Brazil/Acre', 'America/Porto_Acre', 'America/Winnipeg', 'Canada/Central', 'America/Rainy_River', 'America/Detroit', 'US/Michigan', 'America/Grand_Turk', 'America/Indiana/Indianapolis', 'US/East-Indiana', 'America/Indianapolis', 'America/Fort_Wayne', 'America/Iqaluit', 'America/Pangnirtung', 'America/Kentucky/Louisville', 'America/Louisville', 'America/Indiana/Marengo', 'America/Kentucky/Monticello', 'America/New_York', 'US/Eastern', 'America/Indiana/Petersburg', 'America/Port-au-Prince', 'America/Toronto', 'Canada/Eastern', 'America/Nassau', 'America/Montreal', 'America/Nipigon', 'America/Thunder_Bay', 'America/Indiana/Vevay', 'America/Indiana/Vincennes', 'America/Indiana/Winamac', 'America/Barbados', 'America/Boa_Vista', 'America/Campo_Grande', 'America/Caracas', 'America/Cuiaba', 'America/Guyana', 'America/Havana', 'Cuba', 'America/La_Paz', 'America/Manaus', 'Brazil/West', 'America/Martinique', 'America/Porto_Velho', 'America/Puerto_Rico', 'America/Virgin', 'America/Anguilla', 'America/Antigua', 'America/Aruba', 'America/Blanc-Sablon', 'America/Curacao', 'America/Dominica', 'America/Grenada', 'America/Guadeloupe', 'America/Kralendijk', 'America/Lower_Princes', 'America/Marigot', 'America/Montserrat', 'America/Port_of_Spain', 'America/St_Barthelemy', 'America/St_Kitts', 'America/St_Lucia', 'America/St_Thomas', 'America/St_Vincent', 'America/Tortola', 'America/Santo_Domingo', 'Atlantic/Bermuda', 'America/Glace_Bay', 'America/Goose_Bay', 'America/Halifax', 'Canada/Atlantic', 'America/Moncton', 'America/Santiago', 'Chile/Continental', 'America/Thule', 'America/St_Johns', 'Canada/Newfoundland', 'America/Araguaina', 'America/Asuncion', 'America/Bahia', 'America/Belem', 'America/Argentina/Buenos_Aires', 'America/Buenos_Aires', 'America/Argentina/Catamarca', 'America/Catamarca', 'America/Argentina/ComodRivadavia', 'America/Cayenne', 'America/Argentina/Cordoba', 'America/Cordoba', 'America/Rosario', 'America/Coyhaique', 'America/Fortaleza', 'America/Argentina/Jujuy', 'America/Jujuy', 'America/Argentina/La_Rioja', 'America/Maceio', 'America/Argentina/Mendoza', 'America/Mendoza', 'America/Montevideo', 'Antarctica/Palmer', 'America/Paramaribo', 'America/Punta_Arenas', 'America/Recife', 'America/Argentina/Rio_Gallegos', 'Antarctica/Rothera', 'America/Argentina/Salta', 'America/Argentina/San_Juan', 'America/Argentina/San_Luis', 'America/Santarem', 'America/Sao_Paulo', 'Brazil/East', 'Atlantic/Stanley', 'America/Argentina/Tucuman', 'America/Argentina/Ushuaia', 'America/Miquelon', 'America/Noronha', 'Brazil/DeNoronha', 'Atlantic/South_Georgia', 'America/Nuuk', 'America/Godthab', 'America/Scoresbysund', 'Atlantic/Cape_Verde', 'Atlantic/Azores', 'Africa/Abidjan', 'Iceland', 'Africa/Accra', 'Africa/Bamako', 'Africa/Banjul', 'Africa/Conakry', 'Africa/Dakar', 'Africa/Freetown', 'Africa/Lome', 'Africa/Nouakchott', 'Africa/Ouagadougou', 'Atlantic/Reykjavik', 'Atlantic/St_Helena', 'Africa/Timbuktu', 'Africa/Bissau', 'Africa/Casablanca', 'America/Danmarkshavn', 'Africa/El_Aaiun', 'Africa/Monrovia', 'Africa/Sao_Tome', 'Atlantic/Canary', 'Europe/Dublin', 'Eire', 'Atlantic/Faroe', 'Atlantic/Faeroe', 'Europe/Lisbon', 'Portugal', 'Europe/London', 'GB', 'GB-Eire', 'Europe/Guernsey', 'Europe/Isle_of_Man', 'Europe/Jersey', 'Europe/Belfast', 'Atlantic/Madeira', 'Antarctica/Troll', 'Africa/Algiers', 'Africa/Lagos', 'Africa/Bangui', 'Africa/Brazzaville', 'Africa/Douala', 'Africa/Kinshasa', 'Africa/Libreville', 'Africa/Luanda', 'Africa/Malabo', 'Africa/Niamey', 'Africa/Porto-Novo', 'Africa/Ndjamena', 'Africa/Tunis', 'Europe/Andorra', 'Europe/Belgrade', 'Europe/Ljubljana', 'Europe/Podgorica', 'Europe/Sarajevo', 'Europe/Skopje', 'Europe/Zagreb', 'Europe/Berlin', 'Arctic/Longyearbyen', 'Europe/Copenhagen', 'Europe/Oslo', 'Europe/Stockholm', 'Atlantic/Jan_Mayen', 'Europe/Brussels', 'Europe/Amsterdam', 'Europe/Luxembourg', 'Europe/Budapest', 'Africa/Ceuta', 'Europe/Gibraltar', 'Europe/Madrid', 'Europe/Malta', 'Europe/Paris', 'Europe/Monaco', 'Europe/Prague', 'Europe/Bratislava', 'Europe/Rome', 'Europe/San_Marino', 'Europe/Vatican', 'Europe/Tirane', 'Europe/Vienna', 'Europe/Warsaw', 'Poland', 'Europe/Zurich', 'Europe/Busingen', 'Europe/Vaduz', 'Africa/Johannesburg', 'Africa/Maseru', 'Africa/Mbabane', 'Africa/Juba', 'Europe/Kaliningrad', 'Africa/Khartoum', 'Africa/Maputo', 'Africa/Blantyre', 'Africa/Bujumbura', 'Africa/Gaborone', 'Africa/Harare', 'Africa/Kigali', 'Africa/Lubumbashi', 'Africa/Lusaka', 'Africa/Tripoli', 'Libya', 'Africa/Windhoek', 'Europe/Athens', 'Asia/Beirut', 'Europe/Bucharest', 'Africa/Cairo', 'Egypt', 'Europe/Chisinau', 'Europe/Tiraspol', 'Asia/Famagusta', 'Asia/Gaza', 'Asia/Hebron', 'Europe/Helsinki', 'Europe/Mariehamn', 'Asia/Jerusalem', 'Israel', 'Asia/Tel_Aviv', 'Europe/Kyiv', 'Europe/Uzhgorod', 'Europe/Zaporozhye', 'Europe/Kiev', 'Asia/Nicosia', 'Europe/Nicosia', 'Europe/Riga', 'Europe/Sofia', 'Europe/Tallinn', 'Europe/Vilnius', 'Asia/Amman', 'Asia/Baghdad', 'Asia/Damascus', 'Europe/Istanbul', 'Turkey', 'Asia/Istanbul', 'Europe/Kirov', 'Europe/Minsk', 'Europe/Moscow', 'W-SU', 'Africa/Nairobi', 'Africa/Addis_Ababa', 'Africa/Asmara', 'Africa/Dar_es_Salaam', 'Africa/Djibouti', 'Africa/Kampala', 'Africa/Mogadishu', 'Indian/Antananarivo', 'Indian/Comoro', 'Indian/Mayotte', 'Africa/Asmera', 'Asia/Qatar', 'Asia/Bahrain', 'Asia/Riyadh', 'Antarctica/Syowa', 'Asia/Aden', 'Asia/Kuwait', 'Europe/Simferopol', 'Europe/Volgograd', 'Asia/Tehran', 'Iran', 'Europe/Astrakhan', 'Asia/Baku', 'Asia/Dubai', 'Asia/Muscat', 'Indian/Mahe', 'Indian/Reunion', 'Indian/Mauritius', 'Europe/Samara', 'Europe/Saratov', 'Asia/Tbilisi', 'Europe/Ulyanovsk', 'Asia/Yerevan', 'Asia/Kabul', 'Asia/Almaty', 'Asia/Aqtobe', 'Asia/Aqtau', 'Asia/Ashgabat', 'Asia/Ashkhabad', 'Asia/Atyrau', 'Asia/Dushanbe', 'Asia/Karachi', 'Indian/Maldives', 'Indian/Kerguelen', 'Antarctica/Mawson', 'Asia/Oral', 'Asia/Qostanay', 'Asia/Qyzylorda', 'Asia/Samarkand', 'Asia/Tashkent', 'Antarctica/Vostok', 'Asia/Yekaterinburg', 'Asia/Colombo', 'Asia/Kolkata', 'Asia/Calcutta', 'Asia/Kathmandu', 'Asia/Katmandu', 'Asia/Bishkek', 'Indian/Chagos', 'Asia/Dhaka', 'Asia/Dacca', 'Asia/Omsk', 'Asia/Thimphu', 'Asia/Thimbu', 'Asia/Urumqi', 'Asia/Kashgar', 'Asia/Yangon', 'Indian/Cocos', 'Asia/Rangoon', 'Asia/Bangkok', 'Asia/Phnom_Penh', 'Asia/Vientiane', 'Indian/Christmas', 'Asia/Barnaul', 'Antarctica/Davis', 'Asia/Ho_Chi_Minh', 'Asia/Saigon', 'Asia/Hovd', 'Asia/Jakarta', 'Asia/Krasnoyarsk', 'Asia/Novosibirsk', 'Asia/Novokuznetsk', 'Asia/Pontianak', 'Asia/Tomsk', 'Antarctica/Casey', 'Asia/Hong_Kong', 'Hongkong', 'Asia/Irkutsk', 'Asia/Kuching', 'Asia/Brunei', 'Asia/Macau', 'Asia/Macao', 'Asia/Makassar', 'Asia/Ujung_Pandang', 'Asia/Manila', 'Australia/Perth', 'Australia/West', 'Asia/Shanghai', 'PRC', 'Asia/Chongqing', 'Asia/Harbin', 'Asia/Chungking', 'Asia/Singapore', 'Singapore', 'Asia/Kuala_Lumpur', 'Asia/Taipei', 'ROC', 'Asia/Ulaanbaatar', 'Asia/Choibalsan', 'Asia/Ulan_Bator', 'Australia/Eucla', 'Asia/Chita', 'Asia/Dili', 'Asia/Jayapura', 'Asia/Khandyga', 'Pacific/Palau', 'Asia/Pyongyang', 'Asia/Seoul', 'ROK', 'Asia/Tokyo', 'Japan', 'Asia/Yakutsk', 'Australia/Darwin', 'Australia/North', 'Australia/Adelaide', 'Australia/South', 'Australia/Broken_Hill', 'Australia/Yancowinna', 'Australia/Brisbane', 'Australia/Queensland', 'Pacific/Guam', 'Pacific/Saipan', 'Australia/Lindeman', 'Pacific/Port_Moresby', 'Antarctica/DumontDUrville', 'Pacific/Chuuk', 'Pacific/Yap', 'Pacific/Truk', 'Asia/Ust-Nera', 'Asia/Vladivostok', 'Australia/Hobart', 'Australia/Tasmania', 'Australia/Currie', 'Antarctica/Macquarie', 'Australia/Melbourne', 'Australia/Victoria', 'Australia/Sydney', 'Australia/ACT', 'Australia/NSW', 'Australia/Canberra', 'Australia/Lord_Howe', 'Australia/LHI', 'Pacific/Bougainville', 'Pacific/Efate', 'Pacific/Guadalcanal', 'Pacific/Pohnpei', 'Pacific/Ponape', 'Pacific/Kosrae', 'Asia/Magadan', 'Pacific/Noumea', 'Asia/Sakhalin', 'Asia/Srednekolymsk', 'Pacific/Norfolk', 'Asia/Anadyr', 'Pacific/Fiji', 'Asia/Kamchatka', 'Pacific/Kwajalein', 'Kwajalein', 'Pacific/Nauru', 'Pacific/Tarawa', 'Pacific/Funafuti', 'Pacific/Majuro', 'Pacific/Wake', 'Pacific/Wallis', 'Pacific/Auckland', 'NZ', 'Antarctica/McMurdo', 'Antarctica/South_Pole', 'Pacific/Chatham', 'NZ-CHAT', 'Pacific/Apia', 'Pacific/Fakaofo', 'Pacific/Kanton', 'Pacific/Enderbury', 'Pacific/Tongatapu', 'Pacific/Kiritimati'];
+        var country_code_array = ['NU', 'AS', 'AS', 'AS', 'UM', 'US', 'US', 'UM', 'CK', 'PF', 'US', 'US', 'US', 'PF', 'PF', 'US', 'US', 'US', 'US', 'US', 'US', 'US', 'PN', 'US', 'US', 'MX', 'MX', 'MX', 'MX', 'CA', 'CA', 'CA', 'MX', 'MX', 'MX', 'US', 'US', 'CA', 'CA', 'CA', 'CA', 'CA', 'US', 'CA', 'MX', 'US', 'US', 'US', 'US', 'MX', 'BZ', 'MX', 'CR', 'CA', 'CA', 'CA', 'SV', 'EC', 'GT', 'CA', 'NI', 'MX', 'MX', 'MX', 'MX', 'CA', 'CA', 'CA', 'HN', 'US', 'US', 'US', 'US', 'CL', 'CL', 'US', 'US', 'US', 'MX', 'US', 'US', 'MX', 'CA', 'CA', 'US', 'CO', 'MX', 'BR', 'EC', 'JM', 'JM', 'PE', 'PA', 'CA', 'KY', 'CA', 'BR', 'BR', 'BR', 'CA', 'CA', 'CA', 'US', 'US', 'TC', 'US', 'US', 'US', 'US', 'CA', 'CA', 'US', 'US', 'US', 'US', 'US', 'US', 'US', 'HT', 'CA', 'CA', 'BS', 'CA', 'CA', 'CA', 'US', 'US', 'US', 'BB', 'BR', 'BR', 'VE', 'BR', 'GY', 'CU', 'CU', 'BO', 'BR', 'BR', 'MQ', 'BR', 'PR', 'VI', 'AI', 'AG', 'AW', 'CA', 'CW', 'DM', 'GD', 'GP', 'BQ', 'SX', 'MF', 'MS', 'TT', 'BL', 'KN', 'LC', 'VI', 'VC', 'VG', 'DO', 'BM', 'CA', 'CA', 'CA', 'CA', 'CA', 'CL', 'CL', 'GL', 'CA', 'CA', 'BR', 'PY', 'BR', 'BR', 'AR', 'AR', 'AR', 'AR', 'AR', 'GF', 'AR', 'AR', 'AR', 'CL', 'BR', 'AR', 'AR', 'AR', 'BR', 'AR', 'AR', 'UY', 'AQ', 'SR', 'CL', 'BR', 'AR', 'AQ', 'AR', 'AR', 'AR', 'BR', 'BR', 'BR', 'FK', 'AR', 'AR', 'PM', 'BR', 'BR', 'GS', 'GL', 'GL', 'GL', 'CV', 'PT', 'CI', 'IS', 'GH', 'ML', 'GM', 'GN', 'SN', 'SL', 'TG', 'MR', 'BF', 'IS', 'SH', 'ML', 'GW', 'MA', 'GL', 'EH', 'LR', 'ST', 'ES', 'IE', 'IE', 'FO', 'FO', 'PT', 'PT', 'GB', 'GB', 'GB', 'GG', 'IM', 'JE', 'GB', 'PT', 'AQ', 'DZ', 'NG', 'CF', 'CG', 'CM', 'CD', 'GA', 'AO', 'GQ', 'NE', 'BJ', 'TD', 'TN', 'AD', 'RS', 'SI', 'ME', 'BA', 'MK', 'HR', 'DE', 'SJ', 'DK', 'NO', 'SE', 'SJ', 'BE', 'NL', 'LU', 'HU', 'ES', 'GI', 'ES', 'MT', 'FR', 'MC', 'CZ', 'SK', 'IT', 'SM', 'VA', 'AL', 'AT', 'PL', 'PL', 'CH', 'DE', 'LI', 'ZA', 'LS', 'SZ', 'SS', 'RU', 'SD', 'MZ', 'MW', 'BI', 'BW', 'ZW', 'RW', 'CD', 'ZM', 'LY', 'LY', 'NA', 'GR', 'LB', 'RO', 'EG', 'EG', 'MD', 'MD', 'CY', 'PS', 'PS', 'FI', 'AX', 'IL', 'IL', 'IL', 'UA', 'UA', 'UA', 'UA', 'CY', 'CY', 'LV', 'BG', 'EE', 'LT', 'JO', 'IQ', 'SY', 'TR', 'TR', 'TR', 'RU', 'BY', 'RU', 'RU', 'KE', 'ET', 'ER', 'TZ', 'DJ', 'UG', 'SO', 'MG', 'KM', 'YT', 'ER', 'QA', 'BH', 'SA', 'AQ', 'YE', 'KW', 'RU', 'RU', 'IR', 'IR', 'RU', 'AZ', 'AE', 'OM', 'SC', 'RE', 'MU', 'RU', 'RU', 'GE', 'RU', 'AM', 'AF', 'KZ', 'KZ', 'KZ', 'TM', 'TM', 'KZ', 'TJ', 'PK', 'MV', 'TF', 'AQ', 'KZ', 'KZ', 'KZ', 'UZ', 'UZ', 'AQ', 'RU', 'LK', 'IN', 'IN', 'NP', 'NP', 'KG', 'IO', 'BD', 'BD', 'RU', 'BT', 'BT', 'CN', 'CN', 'MM', 'CC', 'MM', 'TH', 'KH', 'LA', 'CX', 'RU', 'AQ', 'VN', 'VN', 'MN', 'ID', 'RU', 'RU', 'RU', 'ID', 'RU', 'AQ', 'HK', 'HK', 'RU', 'MY', 'BN', 'MO', 'MO', 'ID', 'ID', 'PH', 'AU', 'AU', 'CN', 'CN', 'CN', 'CN', 'CN', 'SG', 'SG', 'MY', 'TW', 'TW', 'MN', 'MN', 'MN', 'AU', 'RU', 'TL', 'ID', 'RU', 'PW', 'KP', 'KR', 'KR', 'JP', 'JP', 'RU', 'AU', 'AU', 'AU', 'AU', 'AU', 'AU', 'AU', 'AU', 'GU', 'MP', 'AU', 'PG', 'AQ', 'FM', 'FM', 'FM', 'RU', 'RU', 'AU', 'AU', 'AU', 'AU', 'AU', 'AU', 'AU', 'AU', 'AU', 'AU', 'AU', 'AU', 'PG', 'VU', 'SB', 'FM', 'FM', 'FM', 'RU', 'NC', 'RU', 'RU', 'NF', 'RU', 'FJ', 'RU', 'MH', 'MH', 'NR', 'KI', 'TV', 'MH', 'UM', 'WF', 'NZ', 'NZ', 'AQ', 'AQ', 'NZ', 'NZ', 'WS', 'TK', 'KI', 'KI', 'TO', 'KI'];
+    </script>
+
+    <!-- DataTables DateTime Extension -->
+    <script src="https://cdn.datatables.net/datetime/2.1.3/js/dataTables.dateTime.min.js"></script>
+    <link href="https://cdn.datatables.net/datetime/2.1.3/css/dataTables.dateTime.min.css" rel="stylesheet">
+
+    <!-- Luxon for DateTimes -->
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3.7.2/build/global/luxon.min.js"></script>
+
+    <!-- Font Awesome for Stars -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"></link>
+    
+    <!-- Material
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/material-components-web/14.0.0/material-components-web.min.js"></script>
+    <script src="https://cdn.datatables.net/3.1.5/js/dataTables.material.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-components-web/14.0.0/material-components-web.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/3.1.5/css/dataTables.material.min.css"> -->
+        
+    <!--scripts]-->
+    <!--head]-->
+</head>
+<body>
+    <div class="pure-g">
+        <div class="pure-u-1 pure-u-md-1-1" style="padding:0px;">
+            <div id="loading" style="display:none;">
+                Loading…
+            </div>
+            <div id="tabcnt">
+                <p><!--[title-->
+                 <!--title]--></p><!--[table_markup-->
+                <table id="pd_datatab" style="width:100%;" class="display compact hover order-column"></table><!--table_markup]-->
+            </div>
+        </div><!--[datatables_logo-->
+        <figure class="dtlogo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Datatables_logo_square.png" width="20" style="display: block; margin-left: auto; margin-right: auto">
+            <figcaption style="text-align: center">
+                <small style="font-size: 9px"><a target="blank" href="https://datatables.net">DataTables.net</a></small>
+            </figcaption>
+        </figure><!--datatables_logo]-->
+    </div><!--[min_content-->
+    <script type="text/javascript">
+        /* global DataTable */
+        (function() {
+            /* https://datatables.net/extensions/columncontrol/examples/styling/alignmentHeaderOnly.html */
+            DataTable.type("num", "className", "dt-body-right");
+            DataTable.type("num-fmt", "className", "dt-body-right");
+            DataTable.type("date", "className", "dt-body-right");
+
+            if (DataTable.ColumnControl && DataTable.ColumnControl.Button) {
+                const active_funnel = '<svg id="funnel_menu_a" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-3 -3 30 30" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-funnel-icon lucide-funnel"> <rect x="-4" y="-4" width="32" height="32" fill="#0B57D0"/> <path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/> </svg> ';
+                const inactive_funnel = '<svg xmlns="http://www.w3.org/2000/svg" id="funnel_menu_p" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-filter-icon lucide-list-filter"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></svg>';
+
+                DataTable.ColumnControl.icons["menu"] = inactive_funnel;
+                DataTable.ColumnControl.Button.prototype._checkActive = function() {
+                    /* Port for ColumnControl 2.x: the stock _checkActive() now also
+                       re-renders the icon (this._s.icon / this._s.iconActive); here the
+                       "menu" icon is the custom funnel and shows the active state. */
+                    var is_active = this._s.active === true || Object.values(this._s.activeList).includes(true);
+                    var icon = is_active && this._s.iconActive ? this._s.iconActive : this._s.icon;
+                    if (is_active) {
+                        this._dom.state.innerHTML = DataTable.ColumnControl.icons.tick;
+                        this._dom.button.classList.add("dtcc-button_active");
+                    } else {
+                        this._dom.state.innerHTML = "";
+                        this._dom.button.classList.remove("dtcc-button_active");
+                    }
+                    if (icon) {
+                        this._dom.icon.innerHTML = icon === "menu"
+                            ? (is_active ? active_funnel : inactive_funnel)
+                            : (DataTable.ColumnControl.icons[icon] || "");
+                    }
+                    return this;
+                };
+            }
+
+            function deepMerge(target, source) {
+                for (const key in source) {
+                    if (source[key] && typeof source[key] === "object" && !Array.isArray(source[key])) {
+                        if (!target[key] || typeof target[key] !== "object" || Array.isArray(target[key])) {
+                            target[key] = {};
+                        }
+                        deepMerge(target[key], source[key]);
+                    } else {
+                        target[key] = source[key];
+                    }
+                }
+                return target;
+            }
+
+            function _anyNumber(a) {
+                var reg = /[+-]?((\d+(\.\d*)?)|\.\d+)([eE][+-]?[0-9]+)?/;
+                if (typeof a === "string") {
+                    a = a.replaceAll(",", ".").replace(/ /g, "").match(reg);
+                    a = a !== null ? parseFloat(a[0]) : Number.POSITIVE_INFINITY;
+                }
+                return a;
+            }
+
+            Object.assign(DataTable.ext.type.order, {
+                "num-html-pre": function(a) {
+                    var x = String(a).replace(/<[\s\S]*?>/g, "");
+                    return parseFloat(_anyNumber(x));
+                },
+                "num-html-asc": function(a, b) {
+                    return a < b ? -1 : a > b ? 1 : 0;
+                },
+                "num-html-desc": function(a, b) {
+                    return a < b ? 1 : a > b ? -1 : 0;
+                }
+            });
+
+            const add_expand_btn = /*[add_expand_btn*/ true /*add_expand_btn]*/ ;
+
+            function search_info() {
+                if (search_columns && search_columns.length > 0) {
+                    const searchableColumns = search_columns;
+                    let search_msg = "[" + searchableColumns.map(col => `'${col}'`).join(", ") + "]";
+                    if (search_msg.length > 150) {
+                        search_msg = search_msg.slice(0, 150) + "...";
+                    }
+                    const searchNote = document.createElement("span");
+                    searchNote.style.cssText = "margin: 0.5rem; font-size: 0.7rem; font-style: italic; display: inline-flex; color: #667";
+                    searchNote.textContent = search_msg;
+                    const searchInput = document.querySelector("#" + TABLE_ID + "_wrapper .dt-search input.dt-input");
+                    if (searchInput) {
+                        searchInput.insertAdjacentElement("afterend", searchNote);
+                    }
+                }
+
+                if (add_expand_btn) {
+                    var dn_icon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5e5c64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>';
+                    var up_icon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5e5c64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-up"><path d="m18 15-6-6-6 6"/></svg>';
+                    var expand_butt = '<button class="custom_btn" type="button" title="Show tools"><span class="icon">' + dn_icon + "</span></button>";
+                    var tools = document.createElement("span");
+                    tools.style.cssText = "display: flex; font-size: 11px";
+                    tools.innerHTML = expand_butt;
+
+                    const infoEl = document.getElementById(TABLE_ID + "_info");
+                    if (infoEl) {
+                        infoEl.insertAdjacentElement("beforebegin", tools);
+                    }
+                    const tools_boxes = function() {
+                        // Fresh lookups on every call, like the old jQuery find()
+                        const wrapper_el = document.getElementById(TABLE_ID + "_wrapper");
+                        return {
+                            btns: wrapper_el ? wrapper_el.querySelector("div.dt-buttons") : null,
+                            length: wrapper_el ? wrapper_el.querySelector("div.dt-length") : null
+                        };
+                    };
+                    const toggle_box = function(el) {
+                        if (el) {
+                            el.style.display = el.style.display === "none" ? "" : "none";
+                        }
+                    };
+                    // Tools stay hidden until the expand button is clicked
+                    const initial_boxes = tools_boxes();
+                    if (initial_boxes.btns) {
+                        initial_boxes.btns.style.display = "none";
+                    }
+                    if (initial_boxes.length) {
+                        initial_boxes.length.style.display = "none";
+                    }
+
+                    tools.addEventListener("click", function(event) {
+                        event.preventDefault();
+                        const boxes = tools_boxes();
+                        toggle_box(boxes.btns);
+                        toggle_box(boxes.length);
+                        var iconSpan = tools.querySelector(".icon");
+                        var button = tools.querySelector(".custom_btn");
+                        var isDown = iconSpan.innerHTML.indexOf("chevron-down") !== -1;
+                        if (isDown) {
+                            iconSpan.innerHTML = up_icon;
+                            button.setAttribute("title", "Hide tools");
+                        } else {
+                            iconSpan.innerHTML = dn_icon;
+                            button.setAttribute("title", "Show tools");
+                        }
+                    });
+                }
+            }
+
+            const render_precision = /*[precision*/ 2 /*precision]*/ ;
+            var thousands = "";
+            var decimal = ".";
+
+            const render_num = (data, type) => {
+                if (data == null) {
+                    return null;
+                }
+                const number = DataTable.render.number(thousands, decimal, render_precision).display(data);
+                if (type !== "display") return data;
+                const color = data < 0 ? "red" : "black";
+                return '<span style="color:' + color + '">' + number + "</span>";
+            };
+
+            const tab_data =
+                /*[tab_data*/
+                [
+                    ["2025-09-11T08:27:01.989794", .09, "F", -.987, -2e3, "Premium", 222222222.987, -1, "Emergency"],
+                    ["Lorem ipsum dolor sit amet, consectetur adipiscing", -.59, ["A","B"], 1, -1, "Premium", "0.123", 1, "Medium priority"],
+                    ["<b>Integer</b> laoreet odio et.", .2, "D", -9, 2, "Budget", "1", 2, "Low priority"],
+                    [null, -.49, "F", 4, 3, "Budget", "0", 1, "Low priority"],
+                    [" class 'datetime.datetime' ", -.18, "A", 2, 4, "Standard", "1", 1, "Emergency"],
+                    [" NA ", -.8, "A", 3, 5, "Premium", "0", 0, "High priority"],
+                    [
+                        ["C", {
+                            a: 1
+                        }], -.52, "B", "1111.11", "7e4", "Budget", "0", 0, "High priority"
+                    ]
+                ]
+            /*tab_data]*/
+            ;
+
+            const columns =
+                /*[tab_columns*/
+                [{
+                    title: "col 1a",
+                    searchable: true,
+                    orderable: true,
+                    columnControl: ["order", ["title", "search"]]
+                }, {
+                    title: "col 2",
+                    searchable: true,
+                    orderable: true,
+                    columnControl: ["order", ["title", "search"]],
+                    render: render_num,
+                    type: "num-html"
+                }, {
+                    title: "C 3",
+                    orderable: true,
+                    columnControl: [[{
+			extend: 'searchList',
+			options: [
+				{label: 'A', value: 'A'},
+				{label: 'B', value: 'B'}
+			]
+		}]]
+                }, {
+                    title: "col4",
+                    searchable: true,
+                    orderable: true,
+                    columnControl: ["order", ["title", "search"]],
+                    render: render_num,
+                    type: "num-html"
+                }, {
+                    title: "col5",
+                    searchable: true,
+                    orderable: true,
+                    columnControl: ["order", ["title", "search"]],
+                    render: render_num,
+                    type: "num-html"
+                }, {
+                    title: "col6",
+                    orderable: true,
+                    columnControl: ["order", ["title", "searchList"]]
+                }, {
+                    title: "col7",
+                    orderable: true,
+                    columnControl: ["order", ["title", "searchList"]]
+                }, {
+                    title: "col8",
+                    orderable: true,
+                    columnControl: ["order", ["title", "searchList"]]
+                }, {
+                    title: "col9",
+                    orderable: true,
+                    columnControl: ["order", ["title", "searchList"]]
+                }]
+            /*tab_columns]*/
+            ;
+
+            const search_columns =
+                /*[search_columns*/
+                ["col_1a", "C 3", "col6", "col7", "col9"]
+            /*search_columns]*/
+            ;
+            const search_val = search_columns && search_columns.length > 0 ? "search" : null;
+
+            const custom_layout = {
+                top1Start: "info",
+                top2Start: search_val,
+                topStart: ["pageLength", {
+                    buttons: ["copy"]
+                }],
+                topEnd: null,
+                bottomStart: "paging",
+                bottomEnd: null,
+                bottom: null
+            };
+
+            const TABLE_ID = /*[table_id*/ "pd_datatab"
+            /*table_id]*/
+            ;
+            const locale_fmt = /*[locale_fmt*/ false /*locale_fmt]*/ ;
+
+            if (locale_fmt) {
+                DataTable.type("date", "render", DataTable.render.date());
+                DataTable.type("num", "render", DataTable.render.number());
+            } else {
+                DataTable.type("num", "render", DataTable.render.number(thousands, decimal, render_precision));
+            }
+
+            // The "copy" button writes the DISPLAYED text (with a '.'
+            // decimal) to the clipboard. The radio next to the button picks
+            // the decimal separator for numeric fields - dates, text and
+            // other cells stay untouched.
+            const copy_sep_form = '<span style="margin-left: 0.5rem; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.1rem;">' +
+                '<span style="font-size: 0.6rem; font-style: italic; color: #667;">Decimal separator</span>' +
+                '<form title="Decimal separator in copied text" style="display: inline-flex; gap: 0.5rem; align-items: center; font-size: 11px;">' +
+                '<label style="display: inline-flex; align-items: center; gap: 0.2rem; cursor: pointer;">' +
+                '<input type="radio" name="copy_sep_' + TABLE_ID + '" value="." checked> (<span style="font-family: Consolas, monospace; font-size: 13px;">.</span>) dot</label>' +
+                '<label style="display: inline-flex; align-items: center; gap: 0.2rem; cursor: pointer;">' +
+                '<input type="radio" name="copy_sep_' + TABLE_ID + '" value=","> (<span style="font-family: Consolas, monospace; font-size: 13px;">,</span>) comma</label>' +
+                "</form></span>";
+
+            const add_copy_sep_form = function() {
+                const copy_btn = document.querySelector("#" + TABLE_ID + "_wrapper button.buttons-copy");
+                if (copy_btn) {
+                    copy_btn.insertAdjacentHTML("afterend", copy_sep_form);
+                }
+            };
+
+            DataTable.ext.buttons.copyHtml5.customize = function(text) {
+                const checked = document.querySelector('input[name="copy_sep_' + TABLE_ID + '"]:checked');
+                const sep = checked ? checked.value : ".";
+                return text.replace(/(^|[\t\r\n])(-?\d+)\.(\d+)(?=$|[\t\r\n])/gm, function(match, pre, int_part, frac_part) {
+                    return pre + int_part + sep + frac_part;
+                });
+            };
+
+            const clearButton = '<button id="cc_clear_' + TABLE_ID + '" class="custom_btn"><span class="icon"><svg id="cc_clear2_' + TABLE_ID + '" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-funnel-x-icon lucide-funnel-x"><path d="M12.531 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14v6a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341l.427-.473"/><path d="m16.5 3.5 5 5"/><path d="m21.5 3.5-5 5"/></svg></span>Clear all</button>';
+
+            let table_opts = {
+                data: tab_data,
+                layout: custom_layout,
+                scrollX: /*[scroll_x*/ true /*scroll_x]*/,
+                scrollY: /*[scroll_y*/ '70vh' /*scroll_y]*/,                   // nowe
+                scrollCollapse: /*[scroll_collapse*/ true /*scroll_collapse]*/, // nowe
+                autoWidth: false,
+                columns: columns,
+                pageLength: 500,
+                responsive: false,
+                order: false,
+                processing: true,
+                language: {
+                    search: "_INPUT_",
+                    searchPlaceholder: "Search in columns:",
+                    sInfoFiltered: "(filtered from _MAX_ total entries) " + clearButton
+                },
+                initComplete: function() {
+                    search_info();
+                    add_copy_sep_form();
+                }
+            };
+
+            const custom_config_opts = /*[js_opts*/ {} /*js_opts]*/ ;
+            const _PAGING_WARN_LIMIT = /*[paging_warn_limit*/ 500 /*paging_warn_limit]*/ ;
+
+            if (custom_config_opts && Object.keys(custom_config_opts).length > 0) {
+                deepMerge(table_opts, custom_config_opts);
+            }
+
+            /*[ajax_js*/
+            // ----- AJAX mode (render_ajax): rows are fetched at runtime -----
+            // render() strips this region (and the small one in the ready
+            // handler below) from its output; render_ajax() keeps it alive
+            // and bakes the endpoint configuration into the inner tags.
+            const data_url = /*[data_url*/ null /*data_url]*/ ;
+            const BTN_LABEL = /*[button_label*/ "Load data" /*button_label]*/ ;
+            const AUTOLOAD = /*[autoload*/ false /*autoload]*/ ;
+            const FETCH_OPTS = /*[fetch_opts*/ {} /*fetch_opts]*/ ;
+            // same-origin credentials by default; FETCH_OPTS may override anything
+            const fetch_init = Object.assign({ credentials: "same-origin" }, FETCH_OPTS);
+            const SPINNER = '<span class="dt-ajax-spinner"></span>';
+            let _table = null;    // DataTable instance once built
+            let _loaded = false;  // first load done?
+            let _loading = false; // fetch in progress?
+
+            const normalize_payload = function(payload) {
+                // bare array of rows, or {"data": [...]} (DataTables ajax style)
+                if (Array.isArray(payload)) return payload;
+                if (payload && Array.isArray(payload.data)) return payload.data;
+                throw new Error("Unsupported data format: expected an array of rows or an object with a 'data' array");
+            };
+
+            // state: "" (idle/done) | "loading" (pulsing) | "error"
+            const set_status = function(html, state) {
+                const el = document.getElementById("dt_ajax_status_" + TABLE_ID);
+                if (!el) return;
+                el.innerHTML = html;
+                el.className = "dt-ajax-status" +
+                    (state === "error" ? " dt-ajax-error" : "") +
+                    (state === "loading" ? " dt-ajax-loading" : "");
+            };
+
+            const load_data = function() {
+                if (_loading) return; // guard: no double fetch (double click, retries)
+                _loading = true;
+                const btn = document.getElementById("dt_ajax_btn_" + TABLE_ID);
+                if (btn) btn.disabled = true;
+                set_status(SPINNER + "Loading data&#8230;", "loading");
+
+                fetch(data_url, fetch_init)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error("HTTP " + response.status + " " + response.statusText);
+                        }
+                        // text() first: on JSON.parse errors retry with bare
+                        // NaN/Infinity tokens replaced by null (endpoints that
+                        // do not sanitize non-finite floats).
+                        return response.text();
+                    })
+                    .then(text => {
+                        let payload;
+                        try {
+                            payload = JSON.parse(text);
+                        } catch (e) {
+                            payload = JSON.parse(text.replace(/\bNaN\b|\bInfinity\b/g, "null"));
+                        }
+                        const rows = normalize_payload(payload);
+                        if (_loaded && _table) {
+                            // reload: swap the rows in the existing table
+                            _table.clear();
+                            _table.rows.add(rows);
+                            _table.draw();
+                        } else {
+                            _table = build_table(rows);
+                            _loaded = true;
+                            const tbl = document.getElementById(TABLE_ID);
+                            if (tbl) tbl.classList.add("dt-ajax-fadein");
+                        }
+                        set_status("Loaded <strong>" + rows.length.toLocaleString() + "</strong> rows.", "");
+                        if (btn) btn.style.display = "none";
+                    })
+                    .catch(err => {
+                        console.error("[df2tables] ajax load failed:", err);
+                        set_status("Failed to load data: " + err.message, "error");
+                        if (btn) {
+                            btn.disabled = false; // click the button to retry
+                        } else {
+                            // autoload mode has no button - add a retry one (only once)
+                            const bar = document.getElementById("dt_ajax_bar_" + TABLE_ID);
+                            if (bar && !bar.querySelector(".dt-ajax-retry")) {
+                                const retry = document.createElement("button");
+                                retry.className = "dt-ajax-btn dt-ajax-retry";
+                                retry.textContent = "Retry";
+                                retry.addEventListener("click", load_data);
+                                bar.appendChild(retry);
+                            }
+                        }
+                    })
+                    .finally(() => {
+                        _loading = false;
+                    });
+            };
+
+            const wire_async_loader = function() {
+                // The loader bar is anchored to the table element itself, so it
+                // works both in the full page and in inline fragments.
+                const table_el = document.getElementById(TABLE_ID);
+                if (!table_el) return;
+                const bar = document.createElement("div");
+                bar.id = "dt_ajax_bar_" + TABLE_ID;
+                bar.style.cssText = "margin: .25rem 0 .5rem;";
+                if (AUTOLOAD) {
+                    // no button: a subtle pulsing "Loading data..." indicator
+                    bar.innerHTML =
+                        '<div id="dt_ajax_status_' + TABLE_ID + '" class="dt-ajax-status"></div>';
+                } else {
+                    bar.innerHTML =
+                        '<button id="dt_ajax_btn_' + TABLE_ID + '" class="dt-ajax-btn">' + BTN_LABEL + "</button>" +
+                        '<div id="dt_ajax_status_' + TABLE_ID + '" class="dt-ajax-status"></div>';
+                }
+                table_el.insertAdjacentElement("beforebegin", bar);
+                if (!AUTOLOAD) {
+                    document.getElementById("dt_ajax_btn_" + TABLE_ID)
+                        .addEventListener("click", load_data);
+                } else {
+                    load_data();
+                }
+            };
+            /*ajax_js]*/
+
+            const build_table = function(rows) {
+                const data = rows || tab_data;
+
+                // Warn before building the table when paging is disabled on a
+                // large dataset (covers embedded AND fetched rows).
+                if (custom_config_opts && Object.keys(custom_config_opts).length > 0 &&
+                    table_opts.paging === false && data.length > _PAGING_WARN_LIMIT) {
+                    const warn = document.createElement("div");
+                    warn.innerHTML =
+                        "<strong>⚠ Performance warning</strong> — " +
+                        "<strong>" + data.length.toLocaleString() + "</strong> rows loaded into the DOM at once. " +
+                        "Sorting, filtering and scrolling will all be slower. " +
+                        "<br><em>Tip: drop <code>paging: false</code> and set " +
+                        "<code>pageLength: 1000</code> instead — only 1000 rows in the DOM at a time, " +
+                        "full data still searchable.</em> " +
+                        "<button onclick=\"this.parentNode.remove()\" " +
+                        "style=\"float:right;border:none;background:none;cursor:pointer;font-size:1rem\">&#x2715;</button>";
+                    warn.style.cssText = "background:#fff3cd;border:1px solid #ffc107;border-left:4px solid #e6a817;color:#664d03;font-size:.875rem;margin-bottom:.5rem;padding:.5rem .75rem;position:relative";
+                    const host = document.getElementById(TABLE_ID);
+                    if (host) host.insertAdjacentElement("beforebegin", warn);
+                }
+
+                // Copy the opts so DataTables does not mutate our table_opts
+                // (DT removes `data` from the object it is given).
+                const init_opts = Object.assign({}, table_opts, { data: data });
+                let table = new DataTable(document.getElementById(TABLE_ID), init_opts);
+                document.addEventListener("click", function(e) {
+                    const btn = e.target && e.target.closest ? e.target.closest("#cc_clear_" + TABLE_ID) : null;
+                    if (!btn) {
+                        return;
+                    }
+                    e.preventDefault();
+                    try {
+                        table.search("").columns().columnControl.searchClear().draw();
+                    } catch (err) {
+                        console.log(err);
+                        table.search("").draw();
+                    }
+                });
+                return table;
+            };
+
+            // jQuery-free document.ready equivalent: runs right away when the
+            // document is already parsed (inline fragments), on DOMContentLoaded
+            // otherwise.
+            function on_ready(fn) {
+                if (document.readyState === "loading") {
+                    document.addEventListener("DOMContentLoaded", fn);
+                } else {
+                    fn();
+                }
+            }
+
+            on_ready(function() {
+                /*[ajax_js*/
+                if (data_url) {
+                    // AJAX mode: wire the loader; the table is built after the
+                    // first fetch completes.
+                    wire_async_loader();
+                    return;
+                }
+                /*ajax_js]*/
+                build_table();
+            });
+        })();
+        
+    </script> <!--min_content]-->
+</body>
+</html>
