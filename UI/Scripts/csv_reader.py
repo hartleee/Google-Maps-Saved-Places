@@ -4,7 +4,7 @@ import csv
 # https://docs.python.org/3/library/csv.html
 
 def open_csv(filepath:str) -> list:
-    with open(filepath, newline='') as csvfile:
+    with open(filepath, newline='', encoding='utf-8') as csvfile:
         csv_reader = csv.reader(csvfile)
 
         csv_reader_list = list(csv_reader)
