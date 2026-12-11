@@ -380,21 +380,21 @@ table.dataTable td {
                         continue;
                     }
 
-                    let rowRatingHTML = row.cells[ratingIndex].innerHTML;
+                    let rowRatingHTML = row.cells[ratingIndex].innerHTML.slice(0, -1);     // https://stackoverflow.com/questions/952924/how-do-i-chop-slice-trim-off-last-character-in-string-using-javascript
                     // Source - https://stackoverflow.com/a/46012025
                     // Posted by Damaged Organic, modified by community. See post 'Timeline' for change history
                     // Retrieved 2026-11-27, License - CC BY-SA 3.0
                     
-                    const starRatingRegex = /^[1-5].[0-9]{2}?$/;  // Match #.## (where first num is from 1 to 5)
+                    const starRatingRegex = /^[1-5]\.[0-9]{1}$/;  // Match #.# (where first num is from 1 to 5)
                     if (starRatingRegex.test(rowRatingHTML))    // if valid star rating number
                     {
                         let ratingParts = rowRatingHTML.split(".");
                         let startDiv = '<div class="centeredDiv">';
                         let endDiv = '</div>';
                         let fullStar = '<span class="fa fa-star gold"></span>';     // https://www.w3schools.com/howto/howto_css_star_rating.asp
-                        let starDecimalPercentage = 100 - parseInt(ratingParts[1]);
+                        let starDecimalPercentage = 100 - (parseInt(ratingParts[1])*10);
 
-                        if (ratingParts[1] == '00')
+                        if (ratingParts[1] == '0')
                         {
                             row.cells[ratingIndex].innerHTML = startDiv + fullStar.repeat(parseInt(ratingParts[0])) + '<br>' + rowRatingHTML + endDiv;     /* https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/repeat and https://css-tricks.com/clipping-masking-css/ */    
                         }
