@@ -34,7 +34,7 @@ This project aims to make interacting with such a list more user-friendly, allow
 * Below the global search on the top left, click the downward chevron button to expand more options. You can specify the number of entries per page, and also export the results to .CSV, Excel, or .PDF, or also copy the table to paste somewhere else. 
 * Due to some custom JavaScript, the filtering for `Current Hours` or `Regular Hours` or `Types` cannot be cleared using the global `Clear all` button on the top left that appears when filters for other columns are applied. 
 
-## Files
+## Files & Folders
 ### project.py
 * Primary file that contains code for the GUI and all functions related to the GUI. Creates the main interface with sidebar, instructions, table, and buttons. Includes the function to check the data in the table, call the API on each row (which is a function from another file, `gmaps_api.py`), convert to a Pandas DataFrame, and then render as an HTML DataTable using [df2tables](https://github.com/ts-kontakt/df2tables). 
 
@@ -49,11 +49,18 @@ This project aims to make interacting with such a list more user-friendly, allow
     * `Current Hours` & `Regular Hours`: Allow for filtering based on date/time selected using Luxon DateTimes. 
     * `Types`: Allow conversion from original comma-separated string of words to a "tags"-type filter selection, where you can select a word and rows with `Types` containing that word will be shown.
     * `Overall Rating`: Show stars based on the rating. 
-    * Styling: Add flair, like flags for `Time Zone`, green checkmark/red x for true/false values, and a colored dot for `Status`.  
     * `Column Reordering`: Ensure that all custom JavaScript functionality works properly with the ColReorder extension. 
+    * Styling: Add flair, like flags for `Time Zone`, green checkmark/red x for true/false values, and a colored dot for `Status`.  
 
 ### test_project.py
 * Used to test the functions of project.py using pytest and pytest-qt. Run using `pytest test_project.py`
+
+### `Tests` Folder
+* Contains valid and invalid .CSVs from Google Takeout for testing purposes.
+
+### `Sample Output` Folder
+* `Sample JSON`: Contains a sample JSON file for Google Headquarters in California to show what the response for the API looks like.
+* **HTML Files**: Contains sample HTML output with all fields selected (and images embedded) that uses the `3 Places` .CSV file and `10 Places` .CSV file from the `Tests` folder.
 
 ## Troubleshooting
 
