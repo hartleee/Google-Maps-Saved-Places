@@ -65,7 +65,7 @@ This project aims to make interacting with such a list more user-friendly, allow
 ## Troubleshooting
 
 ### 1. The wrong place appeared in the resulting HTML
-* Modify the .CSV file directly for that row, by providing an `Address` field or inputting the `Place ID` using Google's lookup found [here](https://developers.google.com/maps/documentation/places/web-service/place-id#find-id). You can also modify the .CSV after it is loaded in the interface. 
+* Modify the .CSV file directly for that row, by providing an `Address` field or inputting the `Place ID` using Google's lookup found [here](https://developers.google.com/maps/documentation/places/web-service/place-id#find-id). You can also open a .CSV in the interface, modify it after it is loaded, and save your changes back to the .CSV file using the `Save CSV` button. 
 
 ### 2. The photos are loading at the wrong height/width
 * If you have previously downloaded photos at a resolution you specified (or the default max-width/max-height of 150px), those photos will be used again for any future HTML exports for that place. Find the `Place ID` of a place, navigate to the `images` folder (in the project folder), and then delete the folder with that `Place ID`. You can also delete the `images` folder entirely, and then specify a resolution in the interface to re-download all photos (keep in mind this will incur an additional API call for photos each row). 
