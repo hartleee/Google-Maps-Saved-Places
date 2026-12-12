@@ -1,7 +1,7 @@
 from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QAbstractTableModel, Qt
 from PySide6.QtGui import QColor, QGuiApplication
-from PySide6.QtWidgets import QApplication, QWidget, QMainWindow, QTableView, QFileDialog, QPushButton, QVBoxLayout, QHBoxLayout, QLabel, QMessageBox, QCheckBox, QScrollArea, QLineEdit, QErrorMessage
+from PySide6.QtWidgets import QApplication, QWidget, QMainWindow, QTableView, QFileDialog, QPushButton, QVBoxLayout, QHBoxLayout, QLabel, QMessageBox, QCheckBox, QScrollArea, QLineEdit
 
 from pathlib import Path
 import pandas as pd
@@ -9,7 +9,7 @@ import df2tables as df2t
 
 from UI.Scripts.csv_reader import open_csv, save_csv_to_file
 from UI.Scripts.env_file import check_env_file
-from UI.Scripts.fields_from_gmaps import fields_from_gmaps as fields_list, convert_fields
+from UI.Scripts.fields_from_gmaps import fields_from_gmaps as fields_list, fields_for_columnDefs, convert_fields
 from UI.Scripts.gmaps_api import update_data_through_api
 
 # =======
@@ -113,6 +113,7 @@ class MainWindow(QMainWindow):
 
         # set dark theme
         QGuiApplication.styleHints().setColorScheme(Qt.ColorScheme.Dark)        # https://stackoverflow.com/questions/77016334/new-way-of-dark-mode-in-pyqt6-pyside6
+        self.current_mode = QGuiApplication.styleHints().colorScheme()
 
         self.csv_filepath = ""
 
@@ -126,10 +127,13 @@ class MainWindow(QMainWindow):
         # create layouts and build sidebar
         main_layout = QHBoxLayout(container)
         tableview_layout = QVBoxLayout()
-        top_buttons_layout = QHBoxLayout()
+        bot_buttons_layout = QHBoxLayout()
         sidebar_layout = self.build_sidebar()
 
         # buttons
+        self.btn_dark = QPushButton("Toggle Dark Mode")
+        self.btn_dark.clicked.connect(self.dark_mode_toggle)
+
         self.btn_open_csv = QPushButton("Open CSV")
         self.btn_open_csv.clicked.connect(self.open_file)
 
@@ -153,21 +157,40 @@ class MainWindow(QMainWindow):
         self.instructions.setWordWrap(True)
 
         # add to layouts
-        top_buttons_layout.addWidget(self.btn_open_csv)
-        top_buttons_layout.addWidget(self.btn_update)
-        top_buttons_layout.addSpacing(600)
-        top_buttons_layout.addWidget(self.btn_process)
+        bot_buttons_layout.addWidget(self.btn_dark)
+        bot_buttons_layout.addWidget(self.btn_open_csv)
+        bot_buttons_layout.addWidget(self.btn_update)
+        bot_buttons_layout.addSpacing(500)
+        bot_buttons_layout.addWidget(self.btn_process)
 
         tableview_layout.addWidget(self.instructions)
         tableview_layout.addWidget(self.table)
 
-        tableview_layout.addLayout(top_buttons_layout)
+        tableview_layout.addLayout(bot_buttons_layout)
         
         main_layout.addLayout(sidebar_layout)
         main_layout.addLayout(tableview_layout)
 
         self.popup_dialog = None
-        
+
+
+    # ----------------
+    # Dark Mode Toggle
+    # ----------------
+
+    def dark_mode_toggle(self) -> None:
+        if self.current_mode == Qt.ColorScheme.Dark:
+            QGuiApplication.styleHints().setColorScheme(Qt.ColorScheme.Light)
+            self.current_mode = Qt.ColorScheme.Light
+            if "color:" in self.instructions.text():
+                self.instructions.setText(self.instructions.text().replace("#58a6ff", "#0000EE"))
+
+        else:
+            QGuiApplication.styleHints().setColorScheme(Qt.ColorScheme.Dark)
+            self.current_mode = Qt.ColorScheme.Dark
+            if "color:" in self.instructions.text():
+                self.instructions.setText(self.instructions.text().replace("#0000EE", "#58a6ff"))
+
 
     # -------------
     # Build Sidebar
@@ -185,6 +208,7 @@ class MainWindow(QMainWindow):
 
         scrollArea.setWidget(self.some_widget)
         scrollArea.setMinimumWidth(200)
+        scrollArea.setMaximumWidth(300)
 
         sidebar_layout = QVBoxLayout()
         sidebar_layout.addWidget(scrollArea)
@@ -214,7 +238,8 @@ class MainWindow(QMainWindow):
                     layout.addWidget(self.photo_sizer_height)
 
                     self.photo_embed = QCheckBox()
-                    self.photo_embed.setText("Embed photos")
+                    self.photo_embed.setText("Embed Photos")
+                    self.photo_embed.setStyleSheet("QCheckBox {color: #00a64d;}")
                     layout.addWidget(self.photo_embed)
 
                 # timezone is required for Current Hours or Regular hours, so automatically check timezone checkbox if either of these is checked
@@ -235,7 +260,7 @@ class MainWindow(QMainWindow):
 
     # --- Timezone is required to process Current Hours or Regular hours, so automatically check the timezone checkbox if either of these is checked. checkbox_tracker contains rows of (checkbox, value) ---
 
-    def check_timezone(self, state):    # https://www.pythonguis.com/docs/qcheckbox/
+    def check_timezone(self, state) -> None:    # https://www.pythonguis.com/docs/qcheckbox/
         state =  Qt.CheckState(state)
         if state == Qt.CheckState.Checked:
             for thing in self.checkbox_tracker:
@@ -249,7 +274,7 @@ class MainWindow(QMainWindow):
 
     # --- Showing an error message box ---
 
-    def show_error(self, some_title: str, some_text: str, testing=False):  
+    def show_error(self, some_title: str, some_text: str, testing=False) -> None:  
         error_dialog = QMessageBox(self)
         error_dialog.setWindowTitle(some_title)
         error_dialog.setText(some_text)
@@ -264,8 +289,9 @@ class MainWindow(QMainWindow):
     
     # --- when button is pressed, open a dialog to pick a .csv file --- 
 
-    def open_file(self, testing=False, test_path=""):    # https://stackoverflow.com/questions/63123909/refreshing-qtableview-after-loading-new-data
+    def open_file(self, testing=False, test_path="") -> None:    # https://stackoverflow.com/questions/63123909/refreshing-qtableview-after-loading-new-data
         self.popup_dialog = QFileDialog()
+        self.popup_dialog.setOption(QFileDialog.Option.DontUseNativeDialog, True)       # https://stackoverflow.com/questions/40732850/how-to-set-stylesheet-on-qfiledialog#comment68804582_40733220    https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QFileDialog.html#PySide6.QtWidgets.QFileDialog.Option        
         self.popup_dialog.setNameFilter("CSV from Google Takeout (*.csv)")
         self.popup_dialog.setFileMode(QFileDialog.FileMode.ExistingFile)
 
@@ -295,7 +321,7 @@ class MainWindow(QMainWindow):
                 self.add_additional_headers(csv_list)
 
                 # if dark theme vs light theme, use different blue
-                if QGuiApplication.styleHints().colorScheme() == Qt.ColorScheme.Dark:
+                if self.current_mode == Qt.ColorScheme.Dark:
                     blue_font_color = "#58a6ff"    # https://github.com/orgs/community/discussions/51233
                 else:
                     blue_font_color = "#0000FF"
@@ -375,7 +401,7 @@ class MainWindow(QMainWindow):
 
     # --- Save button will open a dialog window to save the file ---
 
-    def save_csv(self, testing=False):
+    def save_csv(self, testing=False) -> None:
         if self.csv_filepath:
             save_csv_to_file(self.model._data, self.csv_filepath)
             save_success_dialog = QMessageBox(self)
@@ -393,19 +419,20 @@ class MainWindow(QMainWindow):
 
     # --- Run final checks, then process data, run API, convert to dataframe, and save as HTML using df2tables ---
     
-    def run_final_checks_before_processing(self, testing=False, test_filepath="", test_filename=""):
-        # check if .env file exists and API key is present
-        if check_env_file():
-            # check if there is data in the rows
-            if self.model.rowCount(0) > 1:
+    def run_final_checks_before_processing(self, testing=False, test_filepath="", test_filename="") -> None:
+        if check_env_file():    # check if .env file exists and API key is present 
+            if self.model.rowCount(0) > 1:  # check if there is data in the rows
                 if self.check_final_headers_for_processing():
-
                     if self.verify_checkboxes_timezone_hours():
-
                         if len(self.get_selected_checkboxes()) >= 1:
-                            
-                            self.run_process(testing, test_filepath, test_filename)
-
+                            if "photos" in self.get_selected_checkboxes():
+                                if self.check_width_height():
+                                    self.run_process(testing, test_filepath, test_filename)
+                                else:
+                                    self.show_error("Check Width/Height", 
+                                                    "Please ensure that the width and height are positive integers.", testing)
+                            else:
+                                self.run_process(testing, test_filepath, test_filename)
                         else:
                             self.show_error("Check Fields", 
                                             "Please select at least one field in the checkboxes on the left sidebar.", testing)
@@ -426,7 +453,7 @@ class MainWindow(QMainWindow):
     # Check Final Headers For Processing
     # ----------------------------------
 
-    def check_final_headers_for_processing(self):
+    def check_final_headers_for_processing(self) -> bool:
         important_headers = ['Title', 'textQuery', 'Address', 'Place ID']
 
         return all(_ in self.model._data[0] for _ in important_headers)  # https://www.tutorialspoint.com/article/python-check-if-a-list-is-contained-in-another-list
@@ -456,13 +483,32 @@ class MainWindow(QMainWindow):
 
         return selected_checkboxes
 
+    # ----------------------------
+    # Check Input for Width/Height
+    # ----------------------------
+
+    def check_width_height(self) -> bool:
+        if not self.photo_sizer_width.text() and not self.photo_sizer_height.text():
+            return True
+        else:
+            try:
+                photo_width = int(self.photo_sizer_width.text())
+                photo_height = int(self.photo_sizer_height.text())
+                if photo_width > 0 and photo_height > 0:
+                    return True
+                else:
+                    return False
+            except ValueError:
+                return False
+
+
     # -----------
     # Run Process
     # -----------
 
     # process data, run api, and then convert to df and save as html
 
-    def run_process(self, testing=False, filepath="", filename=""):
+    def run_process(self, testing=False, filepath="", filename="") -> None:
        
         print("Processing...")
 
@@ -480,12 +526,10 @@ class MainWindow(QMainWindow):
         
         set_photo_width = 150
         set_photo_height = 150
-        if self.photo_sizer_width or self.photo_sizer_height:
-            try:
-                set_photo_width = int(self.photo_sizer_width.text())
-                set_photo_height = int(self.photo_sizer_height.text())
-            except ValueError:
-                pass
+        if self.photo_sizer_width.text():
+            set_photo_width = int(self.photo_sizer_width.text())
+        if self.photo_sizer_height.text():
+            set_photo_height = int(self.photo_sizer_height.text())
 
         embed_photos = self.photo_embed.isChecked()
         
@@ -522,7 +566,7 @@ class MainWindow(QMainWindow):
         drop_col_names = ['Note', 'Tags', 'Comment', 'textQuery']
 
         for col_to_drop in drop_col_names:
-            df = drop_if_all_blank_strs(df, col_to_drop)
+            drop_if_all_blank_strs(df, col_to_drop)
 
         return df
 
@@ -565,44 +609,13 @@ def render_HTML_with_df2tables(some_dataframe: pd.DataFrame, some_path: str, som
         },
         "pageLength": 500,
         'colReorder': True,
+        'columnDefs': [],
         'scrollY': ''   # default 70vh, set to blank to fit to content and not viewport
     }
 
     buttons_list = ['csv', 'excel', 'pdf', 'copy']
 
     # adjust custom_config based on what is selected
-
-    if 'Rating Count' in some_dataframe.columns:
-        rating_count_index = some_dataframe.columns.get_loc("Rating Count")
-
-        some_dataframe['Rating Count'] = some_dataframe['Rating Count'].astype(float)   # float enables proper dropdown filtering with numbers in the resulting DataTable
-
-        rating_count_config = {
-            'targets': rating_count_index,
-            'render': ['number', ',', '.', 0]
-        }
-
-        try_column_defs(custom_config, rating_count_config)
-
-    if 'Current Hours' in some_dataframe.columns:
-        current_hours_index = some_dataframe.columns.get_loc("Current Hours")
-
-        current_hours_config = {
-            'targets': current_hours_index,
-            'width': '220px'
-        }
-
-        try_column_defs(custom_config, current_hours_config)
-
-    if 'Regular Hours' in some_dataframe.columns:
-        regular_hours_index = some_dataframe.columns.get_loc("Regular Hours")
-        
-        regular_hours_config = {
-            'targets': regular_hours_index,
-            'width': '220px'
-        }
-
-        try_column_defs(custom_config, regular_hours_config)
 
     if 'Photo 1' in some_dataframe.columns:
         photo_1_index = some_dataframe.columns.get_loc("Photo 1")
@@ -616,50 +629,20 @@ def render_HTML_with_df2tables(some_dataframe: pd.DataFrame, some_path: str, som
 
         try_column_defs(custom_config, photos_config)
 
-    if 'Overall Rating' in some_dataframe.columns:
-        some_dataframe['Overall Rating'] = some_dataframe['Overall Rating'].astype(float)
-
     if 'Types' in some_dataframe.columns:
-        types_index = some_dataframe.columns.get_loc("Types")
-        some_dataframe['Types'] = some_dataframe['Types'].apply(lambda x: ', '.join(x))    # https://www.w3schools.com/python/pandas/ref_df_apply.asp
-
-        types_config = {
-            'targets': types_index,
-            'width': '220px'
+        some_dataframe['Types'] = some_dataframe['Types'].apply(lambda x: ', '.join(x)).astype(str)    # https://www.w3schools.com/python/pandas/ref_df_apply.asp
+    
+    for i, header in enumerate(some_dataframe.columns):       # add column defs for columnControl since in the render() function, load_column_control is False (default of True was producing bugs)
+        field_columnDefs = fields_for_columnDefs.get(header, [])
+        
+        some_config = {
+            'targets': i
         }
+        for columnDef in field_columnDefs:
+            some_config.update(columnDef)
 
-        try_column_defs(custom_config, types_config)
-
-    if 'Status' in some_dataframe.columns:
-        status_index = some_dataframe.columns.get_loc("Status")
-
-        status_config = {
-            'targets': status_index,
-            'width': '220px'
-        }
-
-        try_column_defs(custom_config, status_config)
-
-    if 'Title' in some_dataframe.columns:
-        title_index = some_dataframe.columns.get_loc("Title")
-
-        title_config = {
-            'targets': title_index,
-            'width': '220px'
-        }
-
-        try_column_defs(custom_config, title_config)
-
-    if 'Address' in some_dataframe.columns:
-        address_index = some_dataframe.columns.get_loc("Address")
-
-        address_config = {
-            'targets': address_index,
-            'width': '220px'
-        }
-
-        try_column_defs(custom_config, address_config)
-
+        try_column_defs(custom_config, some_config)
+    
     if testing:
         df2t.render(some_dataframe, 
                     to_file=some_path,
@@ -667,6 +650,7 @@ def render_HTML_with_df2tables(some_dataframe: pd.DataFrame, some_path: str, som
                     buttons=buttons_list,   # type: ignore      (ignore type error: https://github.com/microsoft/pylance-release/issues/196#issuecomment-668102195) (my pull request: https://github.com/ts-kontakt/df2tables/pull/7)
                     js_opts=custom_config,
                     templ_path=template_path, 
+                    render_opts={"load_column_control": False},
                     startfile=False
                     )
     else:
@@ -675,7 +659,8 @@ def render_HTML_with_df2tables(some_dataframe: pd.DataFrame, some_path: str, som
                     title=some_filename,
                     buttons=buttons_list,   # type: ignore      (ignore type error: https://github.com/microsoft/pylance-release/issues/196#issuecomment-668102195) (my pull request: https://github.com/ts-kontakt/df2tables/pull/7)
                     js_opts=custom_config,
-                    templ_path=template_path
+                    templ_path=template_path,
+                    render_opts={"load_column_control": False}
                     )
 
 
@@ -700,7 +685,7 @@ def try_column_defs(some_config: dict, some_dict_to_add: dict) -> None:
 
 # --- Drop column if it is all blank ---
 
-def drop_if_all_blank_strs(some_df, some_col: str):   # https://stackoverflow.com/questions/49677060/pandas-count-empty-strings-in-a-column
+def drop_if_all_blank_strs(some_df, some_col: str) -> None:   # https://stackoverflow.com/questions/49677060/pandas-count-empty-strings-in-a-column
 
     if some_col in some_df:
 
@@ -709,8 +694,6 @@ def drop_if_all_blank_strs(some_df, some_col: str):   # https://stackoverflow.co
 
             # drop in place
             some_df.drop(columns=[some_col], inplace=True)
-
-    return some_df
 
 if __name__ == "__main__":
     main()

@@ -2,7 +2,7 @@ from project import MainWindow
 from UI.Scripts.fields_from_gmaps import fields_from_gmaps
 
 from pathlib import Path
-from PySide6.QtWidgets import QTableView, QPushButton, QMessageBox, QCheckBox
+from PySide6.QtWidgets import QTableView, QPushButton, QMessageBox, QCheckBox, QLineEdit
 
 from dotenv import load_dotenv, set_key, unset_key
 import os
@@ -42,6 +42,7 @@ def test_checkboxes_created(qtbot):
         for checkbox_name in dict.keys():
             field_checkboxes_text.append(checkbox_name)
 
+    field_checkboxes_text.append("Embed Photos")    # add "Embed Photos" checkbox as well
     assert set(window_checkboxes_text) == set(field_checkboxes_text)
 
 
@@ -655,7 +656,71 @@ def test_run_final_checks_no_fields_checked(qtbot):
     assert window.popup_dialog.text() == "Please select at least one field in the checkboxes on the left sidebar."
     assert window.csv_filepath == some_test_path_3
     assert window.instructions.text() == updated_instructions
+
+
+# test popup for invalid width
+
+def test_run_final_checks_invalid_width(qtbot):
+    window = MainWindow()
+    window.show()
+    qtbot.addWidget(window)
+
+    some_test_path_3 = str(Path(__file__).parent.joinpath('Tests/Test - Valid - 3 Places.csv'))
+    window.open_file(testing=True, test_path=some_test_path_3)
+
+    for checkbox in window.findChildren(QCheckBox):
+        if checkbox.text() == "Place ID":
+            place_id_checkbox = checkbox
+        elif checkbox.text() == "Photos":
+            photos_checkbox = checkbox
+
+    assert place_id_checkbox is not None
+    assert photos_checkbox is not None
+
+    photos_checkbox.setChecked(True)
+    window.photo_sizer_width.setText("something")
+
+    window.run_final_checks_before_processing(True)
     
+    assert window.popup_dialog is not None
+    assert isinstance(window.popup_dialog, QMessageBox)
+    assert window.popup_dialog.windowTitle() == "Check Width/Height"
+    assert window.popup_dialog.text() == "Please ensure that the width and height are positive integers."
+    assert window.csv_filepath == some_test_path_3
+    assert window.instructions.text() == updated_instructions
+
+
+# test popup for invalid height
+
+def test_run_final_checks_invalid_height(qtbot):
+    window = MainWindow()
+    window.show()
+    qtbot.addWidget(window)
+
+    some_test_path_3 = str(Path(__file__).parent.joinpath('Tests/Test - Valid - 3 Places.csv'))
+    window.open_file(testing=True, test_path=some_test_path_3)
+
+    for checkbox in window.findChildren(QCheckBox):
+        if checkbox.text() == "Place ID":
+            place_id_checkbox = checkbox
+        elif checkbox.text() == "Photos":
+            photos_checkbox = checkbox
+
+    assert place_id_checkbox is not None
+    assert photos_checkbox is not None
+
+    photos_checkbox.setChecked(True)
+    window.photo_sizer_height.setText("two")
+
+    window.run_final_checks_before_processing(True)
+    
+    assert window.popup_dialog is not None
+    assert isinstance(window.popup_dialog, QMessageBox)
+    assert window.popup_dialog.windowTitle() == "Check Width/Height"
+    assert window.popup_dialog.text() == "Please ensure that the width and height are positive integers."
+    assert window.csv_filepath == some_test_path_3
+    assert window.instructions.text() == updated_instructions
+
 
 # -------------------
 # Test Successful Run
