@@ -29,8 +29,6 @@ fields_from_gmaps = [
         'Delivery': 'delivery',
         'Dine In': 'dineIn',
         'Summary': 'editorialSummary',
-        'EV Charge': 'evChargeOptions',
-        'Fuel Options': 'fuelOptions',
         'Good for Children': 'goodForChildren',
         'Good for Groups': 'goodForGroups',
         'Good for Watching Sports': 'goodForWatchingSports',
@@ -106,6 +104,184 @@ photos_headers = [
     'Photo 2',
     'Photo 3'
 ]
+
+fields_for_columnDefs = {
+    'Title': [
+        {'width': '220px'},
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'URL': [
+        {'columnControl': ["order", ["title", "search"]]}
+    ],
+    'Address': [
+        {'width': '220px'},
+        {'columnControl': ["order", ["title", "search"]]}
+    ],
+    'Place ID': [
+        {'columnControl': ["order", ["title", "search"]]}
+    ],
+    'Latitude/Longitude': [
+        {'columnControl': ["order", ["title", "search"]]}
+    ],
+    'Types': [
+        {'width': '220px'},
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Status': [
+        {'width': '220px'},
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Time Zone': [
+        {'width': '220px'},
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Opening Date': [
+        {'width': '220px'},
+        {'columnControl': ["order", ["title", "search"]]}
+    ],
+    'Current Hours': [
+        {'width': '220px'},
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Regular Hours': [
+        {'width': '220px'},
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Phone Number': [
+        {'columnControl': ["order", ["title", "search"]]}
+    ],
+    'Price Level': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Price Range': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Overall Rating': [
+        {'render': ['number', ',', '.', 1]},
+        {'columnControl': ["order", ["title", "search"]]}
+    ],
+    'Rating Count': [
+        {'render': ['number', ',', '.', 0]},
+        {'columnControl': ["order", ["title", "search"]]}
+    ],
+    'Allows Dogs': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Curbside Pickup': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Delivery': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Dine In': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Summary': [
+        {'columnControl': ["order", ["title", "search"]]}
+    ],
+    'Good for Children': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Good for Groups': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Good for Watching Sports': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Live Music': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Menu for Children': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Outdoor Seating': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Reservable': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Restroom': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Serves Beer': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Serves Breakfast': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Serves Brunch': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Serves Cocktails': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Serves Coffee': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Serves Dessert': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Serves Dinner': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Serves Lunch': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Serves Vegetarian Food': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Serves Wine': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Takeout': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Wheelchair Accessible Parking': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Wheelchair Accessible Entrance': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Wheelchair Accessible Restroom': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Wheelchair Accessible Seating': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Free Parking Lot': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Paid Parking Lot': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Free Street Parking': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Paid Street Parking': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Valet Parking': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Free Garage Parking': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Paid Garage Parking': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Accepts Credit Cards': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Accepts Debit Cards': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Accepts Cash Only': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ],
+    'Accepts NFC': [
+        {'columnControl': ["order", ["title", "searchList"]]}
+    ]
+}
 
 # convert list of fields from (codes to names) or (names to codes), based on return_type ("name" or "code")
 def convert_fields(some_list: list, return_type: str) -> list:

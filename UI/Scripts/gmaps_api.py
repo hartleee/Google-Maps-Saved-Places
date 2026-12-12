@@ -2,6 +2,7 @@ import requests
 from pathlib import Path
 import importlib
 import base64
+import datetime
 
 from UI.Scripts.env_file import get_maps_api
 from UI.Scripts.fields_from_gmaps import convert_field
@@ -135,7 +136,7 @@ def clean_json(some_row, some_list, some_json, some_data) -> None:
             field_name_index = some_data[0].index(convert_field(field_code, 'name'))
 
             match field_code:
-
+                
                 case 'timeZone':
                     some_row[field_name_index] = json_for_field["id"]
 
@@ -170,7 +171,11 @@ def clean_json(some_row, some_list, some_json, some_data) -> None:
 
                 case 'editorialSummary':
                     some_row[field_name_index] = json_for_field['text']
-            
+
+                case 'openingDate':
+                    some_opening_date = datetime.datetime(json_for_field['year'], json_for_field['month'], json_for_field['day'])
+                    some_row[field_name_index] = some_opening_date.strftime("%x")
+
                 case _:
                     some_row[field_name_index] = json_for_field
 
@@ -235,7 +240,7 @@ def get_from_module(module, attr_name):     # https://stackoverflow.com/question
 
 # --- if photos, JSON will have raw photos data. Check first to see if there are existing files saved (and use if they exist), otherwise create image files using raw data. Embed photos if needed ---
 
-def process_images(some_input_data, some_width, some_height, embed_photos):
+def process_images(some_input_data, some_width, some_height, embed_photos) -> None:
     img_types = {   # https://stackoverflow.com/questions/72240394/how-to-get-image-from-bytes-in-python
         b'\xFF\xD8\xFF\xDB': 'jpg',
         b'\xFF\xD8\xFF\xE0': 'jpg',
