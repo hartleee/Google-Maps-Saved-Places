@@ -1,6 +1,9 @@
- # GOOGLE MAPS SAVED PLACES
+# GOOGLE MAPS SAVED PLACES
 #### Video Demo: 
-[![Google Maps Saved Places](https://img.youtube.com/vi/kKaedR5N47o/0.jpg)](https://youtu.be/kKaedR5N47o)
+| Full (5 min) | Shortened (3 min) |
+|---|---|
+| [![Google Maps Saved Places - Full](https://img.youtube.com/vi/kKaedR5N47o/0.jpg)](https://youtu.be/kKaedR5N47o) | [![Google Maps Saved Places - Short](https://img.youtube.com/vi/GN6xbdqVQxQ/0.jpg)](https://youtu.be/GN6xbdqVQxQ)|
+
 #### Description:
 In [Google Maps](https://maps.google.com/), when you save a place to a list, you cannot **sort/filter** that list afterwards. It instead just appears as a list for you to scroll. For instance:
 <img src="https://storage.googleapis.com/support-forums-api/attachment/thread-253682155-15289353686512986491.png" width="1000" alt="Screenshot from https://support.google.com/maps/thread/253682155/unable-to-see-all-saved-places-in-shared-map?hl=en">
