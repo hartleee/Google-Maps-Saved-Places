@@ -8,7 +8,7 @@ In [Google Maps](https://maps.google.com/), when you save a place to a list, you
 
 This project aims to make interacting with such a list more user-friendly, allowing you to sort/filter by the various columns available through Google Maps API. This works similarly to [https://exportgooglemaps.com/](https://exportgooglemaps.com/) but uses [df2tables](https://github.com/ts-kontakt/df2tables) to create an interactive [DataTable](https://datatables.net/). 
 
-*AI USE: No AI was used in the creation of this project.*
+*AI USAGE: No AI was used in the creation of this project. All code was hand-coded or referenced from other projects/resources.*
 
 ## Getting Started
 
